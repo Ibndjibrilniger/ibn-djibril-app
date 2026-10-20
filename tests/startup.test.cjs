@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const {publicFixture} = require('./support/public-fixture.cjs');
 
-test('launch has a genuinely visible moving indicator, without forced delay or reduced-motion override',
+test('launch has a genuinely visible moving indicator and respects reduced motion',
   {timeout:45000}, async () => {
     await publicFixture(async ({browser,base}) => {
       for (const reducedMotion of ['no-preference','reduce']) {
@@ -45,7 +45,7 @@ test('launch has a genuinely visible moving indicator, without forced delay or r
     });
   });
 
-test('mobile startup: immediate readiness, honest slow timeout/retry, reduced motion and installed PWA',
+test('mobile startup: four-second introduction, background readiness, timeout/retry and installed PWA',
   {timeout:90000}, async () => {
     await publicFixture(async ({browser, base}) => {
       const measurements = [];
@@ -68,8 +68,18 @@ test('mobile startup: immediate readiness, honest slow timeout/retry, reduced mo
         if (profile === 'slow') await cdp.send('Network.emulateNetworkConditions', {
           offline:false,latency:150,downloadThroughput:200*1024,uploadThroughput:75*1024
         });
-        await page.goto(base,{waitUntil:'load'});
+        await page.goto(base,{waitUntil:'domcontentloaded'});
+        await page.waitForFunction(() => window.IbnLaunch?.catalogueReadyMs !== undefined);
+        await page.waitForFunction(() => performance.now() - window.IbnLaunch.started >= 3000);
+        assert.equal(await page.locator('#ibn-launch-splash').isVisible(),true,
+          'the requested introduction remains visible for at least three seconds');
+        if (profile === 'standalone') {
+          const logo = page.locator('.ibn-splash-logo');
+          assert.equal(await logo.isVisible(),true,'installed PWA retains its branded introduction');
+          assert.ok((await logo.boundingBox()).width >= 100);
+        }
         await page.waitForFunction(() => window.IbnLaunch?.status === 'ready');
+        await page.waitForLoadState('load');
         // Native lazy image selection may occur after load/ready; do not mistake
         // that scheduling for a missing WebP or make the launch wait for photos.
         await page.waitForFunction(() =>
@@ -79,11 +89,14 @@ test('mobile startup: immediate readiness, honest slow timeout/retry, reduced mo
           domReadyMs:performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd,
           loadMs:performance.getEntriesByType('navigation')[0].loadEventEnd,
           homeReadyMs:performance.getEntriesByName('ibn:home-ready')[0].startTime,
+          presentationMs:window.IbnLaunch.readyMs,
+          catalogueReadyMs:window.IbnLaunch.catalogueReadyMs,
           resourceBytes:performance.getEntriesByType('resource').reduce((n,r)=>n+r.transferSize,0),
           logoBytes:performance.getEntriesByType('resource').filter(r=>r.name.includes('/icons/logo')).reduce((n,r)=>n+r.transferSize,0),
           sources:[...document.images].map(i=>i.currentSrc)
         }),profile);
-        assert.ok(stats.homeReadyMs < (profile === 'slow' ? 5000 : 3000),JSON.stringify(stats));
+        assert.ok(stats.presentationMs >= 3990 && stats.presentationMs < 5000,JSON.stringify(stats));
+        assert.ok(stats.catalogueReadyMs < (profile === 'slow' ? 5000 : 3000),JSON.stringify(stats));
         assert.ok(stats.sources.some(src => src.endsWith('/optimized/transfert-money-logo.webp')));
         assert.ok(stats.logoBytes < 100000,'small unmodified official-logo derivative');
         delete stats.sources;
@@ -123,6 +136,30 @@ test('mobile startup: immediate readiness, honest slow timeout/retry, reduced mo
       await page.waitForFunction(() => window.IbnLaunch?.status === 'loading');
       assert.ok(requests >= 2, 'retry performs real navigation');
       await context.close();
+
+      // A real slow catalogue must not be covered by a fake completed intro.
+      const lateContext=await browser.newContext({viewport:{width:390,height:844}});
+      await lateContext.addInitScript(()=>localStorage.setItem('ibn_pwa_installed','1'));
+      let releaseLate;
+      const lateGate=new Promise(resolve=>{releaseLate=resolve});
+      await lateContext.route('**/catalogue-ultra.js*',async route=>{
+        await lateGate;
+        await route.continue();
+      });
+      const latePage=await lateContext.newPage();
+      try {
+        await latePage.goto(base,{waitUntil:'commit'});
+        await latePage.waitForFunction(()=>window.IbnLaunch);
+        await latePage.waitForTimeout(4200);
+        assert.equal(await latePage.locator('#ibn-launch-splash').isVisible(),true);
+        assert.notEqual(await latePage.evaluate(()=>window.IbnLaunch.status),'ready');
+        releaseLate();
+        await latePage.waitForFunction(()=>window.IbnLaunch.status==='ready');
+        await latePage.locator('#ibn-launch-splash').waitFor({state:'detached'});
+      } finally {
+        releaseLate();
+        await lateContext.close();
+      }
     });
   });
 

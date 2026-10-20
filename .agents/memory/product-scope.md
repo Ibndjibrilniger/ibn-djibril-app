@@ -68,3 +68,15 @@ from approval of any improved logo.
 **How to apply:** Keep graphical proposals outside the published app until
 approval. A lightweight display encoding of the unchanged official image is not
 a new identity; do not describe raster enlargement as recovered vector detail.
+
+The branded mobile introduction must remain visibly presented for 3–5 seconds,
+including in the installed web application, rather than disappearing as soon
+as the catalogue is available.
+
+**Why:** The user repeated this requirement after an immediately dismissed
+loading screen was incorrectly treated as satisfying the requested introduction.
+
+**How to apply:** Separate background catalogue performance from introduction
+duration. Respect reduced motion without silently removing the requested
+presentation time. Explain that Android's native launch screen is controlled
+by the operating system, independently of the web application's introduction.

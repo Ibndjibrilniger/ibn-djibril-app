@@ -183,6 +183,9 @@ test('real PostgreSQL rollback-isolated admin login, price synchronization, trac
       await page.waitForTimeout(500);
       await page.locator('.session-link').first().click();
       await page.locator('#session-dialog[open]').waitFor();
+      // The dialog opens before its asynchronous PostgreSQL detail request
+      // finishes. Verify loaded contents, not the empty loading shell.
+      await page.waitForFunction(()=>document.querySelectorAll('#session-dialog[open] .timeline li').length>=2);
       assert.ok(await page.locator('.timeline li').count()>=2);
       await page.locator('#close-dialog').click();
       await page.locator('#events-body tr').first().focus();

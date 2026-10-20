@@ -173,7 +173,7 @@ body>footer{padding:22px 12px 28px;color:#738278;font-size:12px}
 .ibn-detail h2{color:var(--shop-ink)}
 .ibn-gallery figure{background:#f3f6f2!important}
 .ibn-specs li{background:#f1f6f1!important}
-/* Launch curtain: quiet, lightweight reassurance while the storefront becomes ready. */
+/* Launch curtain: a considered brand introduction while the storefront becomes ready. */
 .ibn-cat-img picture{display:contents}
 .ibn-feature-image picture{display:block;width:100%;height:100%}
 #ibn-launch-splash{
@@ -182,7 +182,7 @@ body>footer{padding:22px 12px 28px;color:#738278;font-size:12px}
     max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));
   overflow:auto;color:var(--shop-ink);
   background:
-    radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.94),rgba(255,254,250,.97) 45%,rgba(232,243,237,.98) 100%);
+    radial-gradient(ellipse at 50% 34%,rgba(255,255,255,.98),rgba(255,254,250,.97) 42%,rgba(232,243,237,.98) 100%);
   opacity:1;visibility:visible;transition:opacity .2s ease,visibility .2s ease;
   isolation:isolate
 }
@@ -194,29 +194,32 @@ body>footer{padding:22px 12px 28px;color:#738278;font-size:12px}
 #ibn-launch-splash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
 .ibn-splash-inner{
   position:relative;width:min(350px,100%);padding:clamp(22px,6vw,34px) 22px 25px;
-  border:1px solid rgba(8,119,71,.13);border-radius:25px;
-  background:rgba(255,254,250,.92);box-shadow:0 18px 54px rgba(24,72,47,.09);
-  text-align:center
+  border:1px solid rgba(8,119,71,.16);border-radius:25px;
+  background:rgba(255,254,250,.96);box-shadow:0 18px 54px rgba(24,72,47,.11);
+  text-align:center;animation:splash-card-in .65s cubic-bezier(.2,.75,.25,1) both
 }
 .ibn-splash-inner::before{
   content:"";position:absolute;top:0;left:50%;width:42px;height:3px;
   border-radius:0 0 4px 4px;background:var(--shop-orange);transform:translateX(-50%)
 }
 .ibn-splash-logo{
-  display:block;width:clamp(66px,20vw,84px);height:clamp(66px,20vw,84px);
+  display:block;width:clamp(100px,30vw,116px);height:clamp(100px,30vw,116px);
   margin:0 auto 17px;object-fit:contain;border:1px solid #e5eae4;border-radius:19px;
-  background:#fffefa;box-shadow:0 5px 16px rgba(24,72,47,.08)
+  background:#fffefa;box-shadow:0 7px 22px rgba(24,72,47,.12);
+  animation:splash-logo-in .8s cubic-bezier(.2,.75,.25,1) .08s both
 }
 .ibn-splash-brand{
   color:var(--shop-green-deep);font-size:clamp(18px,5vw,21px);font-weight:760;
-  line-height:1.25;letter-spacing:-.035em;text-wrap:balance
+  line-height:1.25;letter-spacing:-.035em;text-wrap:balance;
+  animation:splash-copy-in .55s ease-out .2s both
 }
 .ibn-splash-message{
-  min-height:1.5em;margin:9px 0 0;color:var(--shop-muted);font-size:13px;line-height:1.5
+  min-height:1.5em;margin:9px 0 0;color:var(--shop-muted);font-size:13px;line-height:1.5;
+  animation:splash-copy-in .55s ease-out .3s both
 }
 .ibn-splash-loader{
   width:min(164px,72%);height:4px;margin:22px auto 0;overflow:hidden;
-  border-radius:99px;background:#e4ece5
+  border-radius:99px;background:#e4ece5;animation:splash-copy-in .55s ease-out .38s both
 }
 .ibn-splash-loader::after{
   content:"";display:block;width:36%;height:100%;border-radius:inherit;
@@ -237,23 +240,17 @@ body>footer{padding:22px 12px 28px;color:#738278;font-size:12px}
 #ibn-launch-splash.is-error .ibn-splash-loader,
 #ibn-launch-splash.is-error .ibn-splash-progress{display:none}
 #ibn-launch-splash.is-error .ibn-splash-message{color:#824008}
-#ibn-launch-splash.is-standalone{
-  padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right))
-    max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
-  background:rgba(243,246,242,.94)
-}
-#ibn-launch-splash.is-standalone .ibn-splash-inner{
-  width:min(310px,100%);padding:18px 17px 19px;border-radius:20px;
-  box-shadow:0 8px 28px rgba(24,72,47,.08)
-}
-#ibn-launch-splash.is-standalone .ibn-splash-logo{
-  width:54px;height:54px;margin-bottom:10px;border-radius:14px
-}
-#ibn-launch-splash.is-standalone .ibn-splash-brand{font-size:18px}
-#ibn-launch-splash.is-standalone .ibn-splash-message{margin-top:6px;font-size:12px}
-#ibn-launch-splash.is-standalone .ibn-splash-loader{margin-top:15px}
+@keyframes splash-card-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes splash-logo-in{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes splash-copy-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @keyframes splash-progress{from{transform:translateX(0)}to{transform:translateX(178%)}}
 body.is-launching{overflow:hidden}
+@media(max-height:480px) and (orientation:landscape){
+  #ibn-launch-splash{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  .ibn-splash-inner{padding:17px 18px 18px}
+  .ibn-splash-logo{width:60px;height:60px;margin-bottom:10px;border-radius:15px}
+  .ibn-splash-loader{margin-top:14px}
+}
 @media(max-width:700px){
   body>header{margin:8px 8px 0;padding:17px 16px;border-radius:19px;gap:13px}
   .shop-settings-link{position:relative;right:auto;top:auto;grid-column:2;justify-self:start;min-height:40px;margin-top:4px;padding:7px 10px;font-size:12px}
