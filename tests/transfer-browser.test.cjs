@@ -153,7 +153,11 @@ test('homepage and dashboard use identical finance UI on desktop and mobile', { 
           await page.keyboard.press('Enter');
           await assertSheet(page);
           await page.keyboard.press('Shift+Tab');
-          assert.equal(await page.evaluate(() => document.activeElement.closest('#ibn-finance-services') !== null), true);
+          assert.equal(await page.evaluate(() => {
+            const controls=[...document.querySelectorAll('#ibn-transfer-sheet-overlay button, #ibn-transfer-sheet-overlay a[href], #ibn-transfer-sheet-overlay input, #ibn-transfer-sheet-overlay select, #ibn-transfer-sheet-overlay textarea, #ibn-transfer-sheet-overlay summary, #ibn-transfer-sheet-overlay [tabindex]')]
+              .filter(el=>!el.disabled&&el.tabIndex>=0&&el.getClientRects().length>0);
+            return document.activeElement===controls.at(-1);
+          }),true,'focus wraps to the final visible control, including the lower poster section');
           await page.keyboard.press('Tab');
           assert.equal(await page.locator('.ibn-transfer-sheet-close').evaluate(el => el === document.activeElement), true);
           await page.keyboard.press('Escape');

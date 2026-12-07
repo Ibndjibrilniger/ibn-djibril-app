@@ -107,6 +107,9 @@
     const body=config?{revision,config}:{revision};
     try{
       await request(`/api/admin/transfer-tariffs/${encodeURIComponent(id)}/${action}`,{method:"POST",headers:{"Content-Type":"application/json","X-CSRF-Token":state.csrf},body:JSON.stringify(body)});
+      if(action!=="save"){
+        try{localStorage.setItem("ibn.transferTariffs.changed",String(Date.now()))}catch(_){}
+      }
       say(action==="save"?"Brouillon enregistré. Il n’est pas publié.":action==="publish"?"Tarif publié.":action==="unpublish"?"Tarif dépublié.":"Service désactivé.","good");
       await load();
       if(action==="save"){

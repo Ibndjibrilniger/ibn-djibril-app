@@ -8,6 +8,30 @@ ou taux de marché automatique n’est activé. Les tarifs affichés sont ceux d
 l’établissement, pas une affirmation des frais officiels des prestataires.
 Les listes de pays, liens de service et coordonnées restent conservées.
 
+L’ordre demandé est **ancien module de sélection pays/prestataires en haut,
+puis affiche tarifaire en dessous**, dans la même fenêtre. Le logo et le nom
+officiels figurent aussi dans l’en-tête de l’ancien module. Les calculateurs
+existants restent disponibles dans le volet « Calculer les frais d’une opération ».
+
+L’affiche intégrée est du texte HTML avec tableaux alignés, logos disponibles,
+conditions, dates et références existantes. Les services sans logo officiel
+fourni utilisent des initiales textuelles, pas un faux logo. Le PNG haute définition
+est produit par le même moteur partagé que celui utilisé dans l’Admin.
+
+Tant que la fenêtre est visible, les données publiées sont relues toutes les
+30 secondes, ainsi qu’à l’ouverture, au retour de visibilité et de connexion.
+Dans un autre onglet du même navigateur, une publication Admin notifie immédiatement
+la fenêtre ouverte ; si le stockage du navigateur est indisponible, le contrôle
+périodique reste actif. Un brouillon ne modifie jamais les valeurs publiques.
+Un contrôle identique ne réinitialise pas les montants saisis dans le calculateur.
+
+Chaque téléchargement ou partage public relit encore les tarifs publiés avant
+de produire le PNG. Aucune affiche mise en cache hors connexion n’est présentée
+comme actuelle ou partagée automatiquement. Les boutons publics permettent le
+téléchargement/l’enregistrement du fichier et le partage avec repli explicite
+vers le téléchargement si le navigateur refuse ou ne prend pas en charge
+le partage natif. Une annulation ne simule jamais un envoi réussi.
+
 ## PostgreSQL et publication
 
 Le serveur utilise la connexion PostgreSQL existante. L’initialisation ajoute

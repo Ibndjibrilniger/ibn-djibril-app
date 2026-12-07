@@ -180,7 +180,10 @@
             text-align:center;
             margin-bottom:16px;
           ">
-            <div style="font-size:34px;">💸</div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;">
+              <img src="/icons/logo-display-v2.webp" alt="Logo officiel Ibn Djibril Niger Tech" width="62" height="62" style="display:block;width:62px;height:62px;object-fit:contain;border-radius:12px;background:#fff;padding:3px;">
+              <strong style="font-size:18px;line-height:1.2;">Ibn Djibril Niger Tech</strong>
+            </div>
             <h2 id="ibn-finance-title" style="margin:6px 0;">
               Transferts & Services financiers
             </h2>
@@ -228,7 +231,8 @@
 
     overlay.addEventListener("keydown", e => {
       if (e.key !== "Tab") return;
-      const controls = $$("button, a[href]", overlay);
+      const controls = $$("button, a[href], input, select, textarea, summary, [tabindex]", overlay)
+        .filter(control => !control.disabled && control.tabIndex >= 0 && control.getClientRects().length > 0);
       const first = controls[0];
       const last = controls[controls.length - 1];
       if (e.shiftKey && document.activeElement === first) {

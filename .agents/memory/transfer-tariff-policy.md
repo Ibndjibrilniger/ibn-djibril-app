@@ -1,6 +1,6 @@
 ---
 name: Transfer tariff scope
-description: Owner-defined commissions, manual market rates and honest poster sharing in the existing financial catalogue.
+description: Legacy-first layout, owner-defined commissions, manual market rates and honest poster sharing in the existing financial catalogue.
 ---
 
 Treat the tariff module as publication of the shop's own fees and an estimate
@@ -24,3 +24,14 @@ that claims the image was shared when only a link opened.
 **How to apply:** Offer actual native file sharing where supported and a clear
 PNG-download/manual-attachment fallback elsewhere; never publish externally
 without the user's action.
+
+The owner requires the legacy country/provider selection module FIRST and the
+published tariff poster BELOW it, within the same transfer window. Retain the
+calculators; do not replace the referral journey with a price notice.
+
+**Why:** The owner explicitly corrected the initial tariff-first ordering so
+customers can still reach their familiar operations immediately.
+
+**How to apply:** Preserve this priority in future redesigns. Public posters
+must follow published Admin data automatically, without manual regeneration
+after each fee change. Keep readable screen text as well as a real PNG export.

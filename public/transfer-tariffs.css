@@ -1,45 +1,130 @@
-/* Public tariff panel: compact, high-contrast and useful on small Android screens. */
+/* The tariff panel is the lower, shareable notice inside the existing transfer sheet. */
 .ibn-tariffs{
-  --tt-ink:#163a2d;--tt-green:#087747;--tt-orange:#e77d25;--tt-blue:#174f91;
-  --tt-yellow:#f4c542;--tt-paper:#fffefa;--tt-line:#dce7df;--tt-muted:#5c7065;
-  margin:0 0 20px;padding:16px;border:1px solid #cadfd0;border-radius:18px;
-  color:var(--tt-ink);background:linear-gradient(145deg,#fffefa 15%,#f3f8f3 100%);
-  box-shadow:0 8px 24px rgba(16,68,42,.08);animation:tt-enter .22s ease-out both
+  --tt-ink:#193f34;--tt-green:#087747;--tt-orange:#e77d25;--tt-blue:#174f91;
+  --tt-yellow:#f2c33c;--tt-paper:#fffefa;--tt-line:#d8e3df;--tt-muted:#5c7068;
+  margin:26px 0 8px;padding:clamp(14px,3vw,24px);border:1px solid #c9dad2;
+  border-radius:22px;color:var(--tt-ink);
+  background:linear-gradient(145deg,#fffefa 8%,#f3f7f4 100%);
+  box-shadow:0 12px 32px rgba(19,66,47,.09);
+  animation:tt-enter .24s ease-out both
 }
 .ibn-tariffs *{box-sizing:border-box}
-.ibn-tariffs-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.ibn-tariffs-brand{display:flex;align-items:center;gap:10px;min-width:0}
-.ibn-tariffs-brand img{width:44px;height:44px;flex:none;object-fit:contain;border-radius:12px;background:#fff;padding:3px}
-.ibn-tariffs-kicker{color:var(--tt-green);font-size:10px;font-weight:900;letter-spacing:.11em}
-.ibn-tariffs h3{margin:2px 0 0;font-size:20px;line-height:1.12;letter-spacing:-.03em}
-.ibn-tariffs-refresh{min-height:42px;padding:8px 11px;border:1px solid #bdd3c4;border-radius:11px;background:#fff;color:var(--tt-green);font-size:13px;font-weight:850;cursor:pointer}
-.ibn-tariffs-refresh:disabled{opacity:.6}
-.ibn-tariffs-status{margin:12px 0;padding:9px 11px;border-radius:10px;background:#eaf3ec;color:#295c41;font-size:12px;line-height:1.4}
+.ibn-tariffs-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ibn-tariffs-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.ibn-tariffs-brand img{width:48px;height:48px;flex:none;object-fit:contain;border-radius:12px;background:#fff;padding:3px;box-shadow:0 3px 12px #153e2512}
+.ibn-tariffs-kicker{display:block;color:var(--tt-green);font-size:10px;font-weight:900;letter-spacing:.14em}
+.ibn-tariffs h3{margin:3px 0 0;font-size:clamp(18px,4vw,25px);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+.ibn-tariffs-refresh{min-height:42px;flex:none;padding:8px 13px;border:1px solid #bdd3c4;border-radius:12px;background:#fff;color:var(--tt-green);font-size:13px;font-weight:850;cursor:pointer}
+.ibn-tariffs-refresh:hover:not(:disabled){background:#eaf4ed}
+.ibn-tariffs-refresh:disabled{opacity:.6;cursor:wait}
+.ibn-tariffs-status{margin:14px 0;padding:10px 12px;border-radius:11px;background:#eaf3ec;color:#295c41;font-size:12px;line-height:1.5}
 .ibn-tariffs-status.is-stale{background:#fff1dc;color:#75440d}
 .ibn-tariffs-status.is-error{background:#fae9e5;color:#8b2f20}
-.ibn-tariff-grid{display:grid;grid-template-columns:1fr;gap:10px}
-.ibn-tariff-card{padding:12px;border:1px solid var(--tt-line);border-radius:14px;background:var(--tt-paper)}
-.ibn-tariff-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.ibn-tariff-card-top h4{flex:1}
-.ibn-tariff-service-logo{width:36px;height:36px;object-fit:contain;border-radius:7px;flex:none}
-.ibn-tariff-card h4{margin:0;font-size:16px;line-height:1.25}
-.ibn-tariff-currency{padding:4px 7px;border-radius:7px;background:#edf3fa;color:var(--tt-blue);font-size:10px;font-weight:900;white-space:nowrap}
-.ibn-tariff-terms{margin:7px 0;color:var(--tt-muted);font-size:12px;line-height:1.45;white-space:pre-line}
-.ibn-tariff-rate{margin:8px 0 0;padding:9px;border-left:3px solid var(--tt-yellow);border-radius:0 8px 8px 0;background:#fff8df;font-size:12px;line-height:1.45}
+.ibn-tariff-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.ibn-tariff-card{min-width:0;padding:15px;border:1px solid var(--tt-line);border-radius:16px;background:var(--tt-paper);box-shadow:0 3px 12px rgba(26,57,42,.035)}
+.ibn-tariff-card-top{display:flex;align-items:center;gap:10px;min-width:0}
+.ibn-tariff-card-top h4{flex:1;min-width:0}
+.ibn-tariff-service-logo,.ibn-tariff-service-mark{width:40px;height:40px;object-fit:contain;border-radius:10px;flex:none}
+.ibn-tariff-service-mark{display:grid;place-items:center;background:#edf3f6;color:#174f91;font-size:12px;font-weight:900;letter-spacing:.06em}
+.ibn-tariff-card h4{margin:0;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.ibn-tariff-currency{padding:5px 8px;border-radius:8px;background:#edf3fa;color:var(--tt-blue);font-size:10px;font-weight:900;white-space:nowrap}
+.ibn-tariff-rate{margin:11px 0 0;padding:10px 12px;border-left:4px solid var(--tt-yellow);border-radius:0 9px 9px 0;background:#fff8df;font-size:13px;line-height:1.45}
 .ibn-tariff-rate strong{color:#624b06}
-.ibn-tariff-meta{margin-top:7px;color:#78877d;font-size:10px;line-height:1.4}
-.ibn-tariff-quote{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ibn-tier-summary{display:grid;gap:4px;margin-top:9px}
+.ibn-tier-summary>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;padding:7px 9px;border-bottom:1px solid #e5ece7;font-size:12px;line-height:1.4}
+.ibn-tier-summary strong{color:var(--tt-blue);white-space:nowrap}
+.ibn-tariff-terms{margin:10px 0 0;color:var(--tt-muted);font-size:12px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.ibn-tariff-meta{margin-top:9px;color:#718078;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.ibn-tariff-quote{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px;padding-top:12px;border-top:1px solid #e8eee9}
 .ibn-tariff-quote label{display:block;color:#51665a;font-size:11px;font-weight:800}
-.ibn-tariff-quote select,.ibn-tariff-quote input{width:100%;min-height:42px;margin-top:4px;padding:8px;border:1px solid #cfdbd2;border-radius:9px;background:#fff;color:var(--tt-ink);font-size:14px}
+.ibn-tariff-quote select,.ibn-tariff-quote input{width:100%;min-height:44px;margin-top:5px;padding:9px;border:1px solid #cfdbd2;border-radius:10px;background:#fff;color:var(--tt-ink);font-size:14px}
 .ibn-tariff-quote input{grid-column:1/-1}
-.ibn-tariff-result{grid-column:1/-1;min-height:38px;padding:9px;border-radius:9px;background:#edf5ef;color:#214f36;font-size:12px;line-height:1.45}
+.ibn-tariff-result{grid-column:1/-1;min-height:40px;padding:10px;border-radius:10px;background:#edf5ef;color:#214f36;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 .ibn-tariff-result.is-pending{color:#69766e}
 .ibn-tariff-result.is-error{background:#fae9e5;color:#8b2f20}
-.ibn-tariff-empty{padding:14px;border:1px dashed #c7d6cb;border-radius:12px;color:var(--tt-muted);font-size:13px;line-height:1.5}
-.ibn-tariff-skeleton{height:196px;border:1px solid var(--tt-line);border-radius:14px;background:linear-gradient(100deg,#eef3ee,#f7faf6,#eef3ee);animation:tt-skeleton 1.2s ease-in-out infinite alternate}
-.ibn-tariffs-note{margin:12px 1px 0;color:#65776b;font-size:11px;line-height:1.45}
+.ibn-tariff-empty{padding:15px;border:1px dashed #c7d6cb;border-radius:13px;color:var(--tt-muted);font-size:13px;line-height:1.5}
+.ibn-tariff-skeleton{height:184px;border:1px solid var(--tt-line);border-radius:16px;background:linear-gradient(100deg,#eef3ee,#f7faf6,#eef3ee);animation:tt-skeleton 1.2s ease-in-out infinite alternate}
+.ibn-tariffs-note{margin:14px 1px 0;color:#65776b;font-size:11px;line-height:1.55}
+
+.ibn-tariff-poster-section{margin-top:24px;padding:clamp(12px,2.5vw,20px);border:1px solid #d5dfdc;border-radius:19px;background:#eaf0ef}
+.ibn-tariff-poster-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:13px}
+.ibn-tariff-poster-heading h4{margin:3px 0 3px;color:#173f70;font-size:clamp(17px,4vw,23px);line-height:1.2}
+.ibn-tariff-poster-heading p{color:#5b6d70;font-size:12px;line-height:1.45}
+.ibn-tariff-live-mark{flex:none;padding:6px 8px;border-radius:6px;background:#f6df87;color:#364f61;font-size:9px;font-weight:900;letter-spacing:.1em}
+.ibn-tariff-poster{max-width:100%;padding:clamp(14px,3.4vw,28px);overflow:hidden;border:1px solid #dbe4df;border-radius:14px;background:#fffefa;color:#183e35;box-shadow:0 6px 20px rgba(32,55,46,.075)}
+.ibn-poster-brand{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:14px;padding:2px 0 15px;border-bottom:4px solid #087747;position:relative}
+.ibn-poster-brand:after{content:"";position:absolute;bottom:-8px;left:0;width:72px;height:4px;background:#e77d25}
+.ibn-poster-company-logo{display:block;width:72px;height:72px;object-fit:contain;border-radius:12px;background:white}
+.ibn-poster-eyebrow{color:#087747;font-size:9px;font-weight:900;letter-spacing:.13em;line-height:1.4}
+.ibn-poster-brand h4{margin:3px 0;color:#173f70;font-size:clamp(17px,4.1vw,25px);line-height:1.16;overflow-wrap:anywhere}
+.ibn-poster-title{color:#435d69;font-size:12px;font-weight:750;line-height:1.35}
+.ibn-poster-intro{display:grid;grid-template-columns:1fr;gap:3px;padding:13px 0}
+.ibn-poster-intro>span{color:#174f91;font-size:10px;font-weight:900;letter-spacing:.1em}
+.ibn-poster-intro p{color:#364f5d;font-size:12px;line-height:1.4}
+.ibn-poster-intro time{color:#687b83;font-size:10px;line-height:1.4}
+.ibn-poster-services{display:grid;gap:10px}
+.ibn-poster-service{min-width:0;padding:12px;border:1px solid #dce6e2;border-radius:12px;background:#fff}
+.ibn-poster-service:nth-child(even){background:#f8fafb}
+.ibn-poster-service-title{display:flex;align-items:center;gap:9px;min-width:0;margin-bottom:9px}
+.ibn-poster-mark{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:9px;background:#edf3f6;color:#174f91;font-size:11px;font-weight:900;overflow:hidden}
+.ibn-poster-mark img{width:100%;height:100%;object-fit:contain;background:#fff}
+.ibn-poster-service-title h5{margin:0;color:#173f70;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.ibn-poster-service-title p{margin-top:3px;color:#647782;font-size:10px;line-height:1.35}
+.ibn-poster-tier-table-wrap{max-width:100%;overflow:hidden;border:1px solid #dbe4e7;border-radius:8px}
+.ibn-poster-tier-table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;background:#fff;font-size:11px}
+.ibn-poster-tier-table th,.ibn-poster-tier-table td{width:33.333%;padding:8px 7px;text-align:left;border-right:1px solid #e1e8e9;border-bottom:1px solid #e1e8e9;line-height:1.3}
+.ibn-poster-tier-table th:last-child,.ibn-poster-tier-table td:last-child{border-right:0}
+.ibn-poster-tier-table tbody tr:last-child td{border-bottom:0}
+.ibn-poster-tier-table thead{background:#eaf1f6;color:#244c70}
+.ibn-poster-tier-table th{font-size:10px;font-weight:850}
+.ibn-poster-tier-table td{color:#334d5c;overflow-wrap:anywhere;word-break:normal}
+.ibn-poster-tier-table td strong{color:#087747;white-space:nowrap}
+.ibn-poster-details{display:grid;gap:1px;margin:8px 0 0}
+.ibn-poster-details>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:6px 1px;border-bottom:1px solid #edf0ee;font-size:11px;line-height:1.35}
+.ibn-poster-details>div:last-child{border-bottom:0}
+.ibn-poster-details dt{color:#5b707b}
+.ibn-poster-details dd{margin:0;color:#173f70;font-weight:800;text-align:right;overflow-wrap:anywhere}
+.ibn-poster-conditions{display:grid;gap:3px;margin:8px 0 0;padding:8px 9px;border-left:3px solid #f2c33c;border-radius:0 6px 6px 0;background:#fff9e7;color:#465c67;font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+.ibn-poster-conditions strong{color:#624b06;font-size:10px}
+.ibn-poster-dates{margin-top:8px;color:#78878b;font-size:9px;line-height:1.45;overflow-wrap:anywhere}
+.ibn-poster-footer{margin-top:13px;padding-top:12px;border-top:3px solid #087747}
+.ibn-poster-footer>div{display:flex;flex-wrap:wrap;gap:6px 13px;align-items:baseline}
+.ibn-poster-footer strong{width:100%;color:#173f70;font-size:12px}
+.ibn-poster-footer a,.ibn-poster-footer span{color:#405966;font-size:10px;line-height:1.45;overflow-wrap:anywhere}
+.ibn-poster-footer p{margin-top:10px;color:#62747b;font-size:10px;line-height:1.45}
+.ibn-tariff-poster-loading,.ibn-poster-empty{padding:18px 10px;text-align:center;color:#60716b;font-size:12px;line-height:1.5}
+.ibn-tariff-poster-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.ibn-tariff-poster-actions button{min-height:43px;padding:9px;border:1px solid #c8d7d0;border-radius:10px;background:#fff;color:#174f91;font-size:12px;font-weight:850;line-height:1.25;cursor:pointer}
+.ibn-tariff-poster-actions button:first-child{background:#087747;border-color:#087747;color:#fff}
+.ibn-tariff-poster-actions button:hover:not(:disabled){filter:brightness(.96)}
+.ibn-tariff-poster-actions button:disabled{opacity:.48;cursor:not-allowed}
+.ibn-tariff-share-status{min-height:20px;margin:9px 2px 0;color:#285a40;font-size:11px;line-height:1.5}
+.ibn-tariff-share-status.is-stale{color:#75440d}
+.ibn-tariff-share-status.is-error{color:#8b2f20}
+.ibn-tariff-share-hint{margin:0 2px;color:#64756d;font-size:10px;line-height:1.5}
+#ibn-tariff-calculators{margin-top:20px;border-top:1px solid #dce7df;padding-top:15px}
+#ibn-tariff-calculators>summary{padding:12px;color:#174f91;font-weight:800;cursor:pointer;border-radius:10px;background:#edf3fa}
+#ibn-tariff-calculators[open]>.ibn-tariff-grid{margin-top:12px}
+.ibn-tariff-poster-actions{margin-bottom:12px}
 @keyframes tt-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @keyframes tt-skeleton{to{opacity:.55}}
-@media(min-width:650px){.ibn-tariff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ibn-tariffs{padding:18px}}
-@media(max-width:360px){.ibn-tariff-quote{grid-template-columns:1fr}.ibn-tariff-quote input{grid-column:auto}.ibn-tariff-result{grid-column:auto}.ibn-tariffs-head{align-items:center}.ibn-tariffs-refresh{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.ibn-tariffs{animation:none}}
+@media(min-width:700px){
+  .ibn-tariff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ibn-tariffs{padding:22px}
+  .ibn-tariff-poster-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ibn-poster-intro{grid-template-columns:1fr auto;align-items:center}
+  .ibn-poster-intro p{grid-column:1;grid-row:2}
+  .ibn-poster-intro time{grid-column:2;grid-row:1/3;text-align:right}
+}
+@media(max-width:380px){
+  .ibn-tariffs-head{align-items:flex-start}
+  .ibn-tariffs-refresh{min-height:38px;padding:7px 9px;font-size:11px}
+  .ibn-tariffs-brand{gap:8px}
+  .ibn-tariffs-brand img{width:40px;height:40px}
+  .ibn-tariff-quote{grid-template-columns:1fr}
+  .ibn-tariff-quote input,.ibn-tariff-result{grid-column:auto}
+  .ibn-poster-brand{grid-template-columns:56px minmax(0,1fr);gap:10px}
+  .ibn-poster-company-logo{width:54px;height:54px}
+  .ibn-poster-service{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){.ibn-tariffs{animation:none}.ibn-tariff-skeleton{animation:none}}

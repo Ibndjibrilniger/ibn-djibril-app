@@ -119,9 +119,12 @@ test('mobile startup: immediate readiness, honest slow timeout/retry, reduced mo
       await page.locator('#ibn-launch-splash.is-error').waitFor({timeout:10000});
       assert.match(await page.locator('.ibn-splash-message').textContent(),/réessayez/);
       await page.screenshot({path:'generated-artifacts/startup/retry-320.png'});
+      const retryRequest=page.waitForRequest('**/catalogue-ultra.js*');
+      const retryNavigation=page.waitForEvent('framenavigated',{predicate:frame=>frame===page.mainFrame()});
       await page.getByRole('button',{name:'Réessayer',exact:true}).click();
+      const [retried]=await Promise.all([retryRequest,retryNavigation]);
       await page.waitForFunction(() => window.IbnLaunch?.status === 'loading');
-      assert.ok(requests >= 2, 'retry performs real navigation');
+      assert.equal(new URL(retried.url()).pathname,'/catalogue-ultra.js','retry performs real navigation and requests the catalogue again');
       await context.close();
 
     });

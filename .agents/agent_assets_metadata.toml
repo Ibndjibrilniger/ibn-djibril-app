@@ -964,3 +964,31 @@ mtime_ms = 1792741425519
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/1ef2bb51-11b3-4cbf-95b4-f922eb64e2a4/34ad72e6-0257-4be0-81ef-b853665e4c16"
 storage_version_token = "1792741470294730"
 content_type = "image/png"
+
+[[outputs]]
+id = "jerybymBQXi0ZlVkvPWPG"
+uri = "file://generated-artifacts/transfer-tariffs/affiche-tarifs-publies.png"
+type = "image"
+title = "Affiche des tarifs — aperçu PNG"
+description = "Nouvelle présentation utilisant les 15 tarifs actuellement publiés, avec MyNITA et Amanata à 3 %, 2 % et 1,5 %. La réorganisation de la page n’est pas encore publiée."
+logical_id = "2915f823-157b-4a99-b6d5-302282705810"
+content_hash = "sha256:cda8daa050a601ebf8d7a85b0e9d493fbf63a27ac5ab4557b0417879e6f4045e"
+size = 973200
+mtime_ms = 1796609696642
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:7fe1b6fb-e1f3-4a76-9797-77cdf9bee5d0/2915f823-157b-4a99-b6d5-302282705810/69a656af-7377-4393-befb-4e1b28f84df2"
+storage_version_token = "1796609735083199"
+content_type = "image/png"
+
+[[outputs]]
+id = "K8vgquc-jbVTZZch-m3BM"
+uri = "file://generated-artifacts/transfer-tariffs/legacy-first-390.png"
+type = "image"
+title = "Ancien module en premier — aperçu mobile"
+description = "Le logo, le nom de votre entreprise, les pays et les services existants restent en haut. Capture sur un format Android simulé."
+logical_id = "4c9ccd98-bcea-46be-b089-6a916e6b045f"
+content_hash = "sha256:acc1c6c7651441e72b63a51cc90780fa9c2134a90018ba013a9d94bf7be12a24"
+size = 117118
+mtime_ms = 1796609628854
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:7fe1b6fb-e1f3-4a76-9797-77cdf9bee5d0/4c9ccd98-bcea-46be-b089-6a916e6b045f/6bc4d52e-d877-4b4b-a17c-07c34ae7d85b"
+storage_version_token = "1796609735688318"
+content_type = "image/png"
