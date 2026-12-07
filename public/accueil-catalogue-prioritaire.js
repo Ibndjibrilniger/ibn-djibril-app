@@ -20,13 +20,6 @@
   };
   const DARK_LOGOS = new Set(["moov-niger", "moov-benin", "monnify"]);
 
-  function findTransferServiceCard() {
-    return $$(".service").find(card => {
-      const h = $("h3", card);
-      return h && norm(h.textContent).includes("services de transfert");
-    }) || null;
-  }
-
   function findPhoneAccessoriesCard() {
     return $$(".service").find(card => {
       const h = $("h3", card);
@@ -77,15 +70,24 @@
     card.addEventListener("keydown", e => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        openTransferSheet();
+        window.openTransferSheet();
       }
     });
     return true;
   }
 
   let transferTrigger = null;
+  let transferHistoryEntry = false;
+  let transferClosingHistory = false;
+  let transferPendingOpen = false;
 
-  function openTransferSheet() {
+  function openTransferSheet(fromHistory = false) {
+  if (transferClosingHistory) {
+    transferPendingOpen = true;
+    return;
+  }
+  const alreadyOpen = $("#ibn-transfer-sheet-overlay")?.classList.contains("is-open");
+  if (alreadyOpen) return;
   transferTrigger = document.activeElement;
   let overlay = $("#ibn-transfer-sheet-overlay");
 
@@ -206,6 +208,8 @@
           ">
             🔒 Ibn_Djibril Niger Tech ne demande jamais votre mot de passe,
             code PIN ou code OTP.
+            <p style="margin-top:8px;">Informations et accompagnement uniquement :
+              aucune transaction financière n’est exécutée dans cette application.</p>
           </div>
         </div>
       </div>
@@ -280,7 +284,11 @@
         const logo = FINANCE_LOGOS[name];
         const initials = name.split(/[\s/-]+/).filter(Boolean)
           .slice(0, 2).map(word => word[0]).join("");
+        const contactMessage = encodeURIComponent(
+          `Bonjour Ibn_Djibril Niger Tech, je souhaite des informations sur ${name} — pays : ${country}.`
+        );
         return `
+          <article class="ibn-finance-service-item">
           <a class="ibn-finance-service-card"
              href="${url}" target="_blank" rel="noopener noreferrer"
              aria-label="${name} — Accéder au site dans un nouvel onglet">
@@ -294,6 +302,14 @@
             <strong class="ibn-finance-service-name">${name}</strong>
             <span class="ibn-finance-service-action">🔗 Accéder</span>
           </a>
+          <div class="ibn-finance-contacts" aria-label="Contacter pour ${name}">
+            <a href="https://wa.me/22796784870?text=${contactMessage}"
+               target="_blank" rel="noopener noreferrer" data-finance-contact="whatsapp"
+               aria-label="Demander des informations sur ${name} au ${country} par WhatsApp">WhatsApp</a>
+            <a href="tel:+22791445187" data-finance-contact="phone"
+               aria-label="Appeler Ibn_Djibril Niger Tech pour ${name}">Appeler</a>
+          </div>
+          </article>
         `;
       }).join("");
 
@@ -314,7 +330,13 @@
 
   renderFinance("Niger");
 
+  const detail = $("#service-detail");
+  if (detail) detail.style.display = "none";
   overlay.classList.add("is-open");
+  if (fromHistory !== true) {
+    history.pushState({ ...(history.state || {}), ibnTransferSheet: true }, "", "#transferts");
+  }
+  transferHistoryEntry = true;
   document.body.classList.add("ibn-no-scroll");
   const transferContent = $(".ibn-transfer-sheet-content", overlay);
   if (transferContent) transferContent.scrollTop = 0;
@@ -322,16 +344,31 @@
   $(".ibn-transfer-sheet-close", overlay).focus();
 }
 window.openTransferSheet = openTransferSheet;
-  function closeTransferSheet() {
+  function closeTransferSheet(fromHistory = false) {
     const overlay = $("#ibn-transfer-sheet-overlay");
     if (!overlay || !overlay.classList.contains("is-open")) return;
     overlay.classList.remove("is-open");
     document.body.classList.remove("ibn-no-scroll");
     if (transferTrigger && transferTrigger.isConnected) transferTrigger.focus();
+    if (transferHistoryEntry && fromHistory !== true && history.state?.ibnTransferSheet) {
+      transferHistoryEntry = false;
+      transferClosingHistory = true;
+      history.back();
+    } else {
+      transferHistoryEntry = false;
+    }
   }
 
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape") closeTransferSheet();
+  window.addEventListener("popstate", event => {
+    transferClosingHistory = false;
+    closeTransferSheet(true);
+    if (event.state?.ibnTransferSheet || transferPendingOpen) {
+      transferPendingOpen = false;
+      openTransferSheet(event.state?.ibnTransferSheet === true);
+    }
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeTransferSheet();
   });
 
   function reorderMain() {

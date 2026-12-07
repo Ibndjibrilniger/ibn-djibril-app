@@ -1,5 +1,7 @@
+// Finance release: retire every legacy application cache on activation.
+const CACHE_PREFIX = "ibn-djibril-";
 // Changing this release also triggers an update for existing PWA clients.
-const RELEASE = "20261020-intro4s";
+const RELEASE = "20261207-transfer-tariffs1";
 const IMAGE_CACHE = "ibn-djibril-images-" + RELEASE;
 const OFFLINE_PAGE = `<!doctype html><html lang="fr"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,7 +23,7 @@ self.addEventListener("activate", event => {
       .then(keys =>
         Promise.all(
           keys
-            .filter(key => key.startsWith("ibn-djibril-") && key !== IMAGE_CACHE)
+            .filter(key => key.startsWith(CACHE_PREFIX) && key !== IMAGE_CACHE)
             .map(key => caches.delete(key))
         )
       )
@@ -46,7 +48,7 @@ self.addEventListener("fetch", event => {
   // Only public display derivatives, never APIs, prices, uploads or Admin data.
   if (url.origin === self.location.origin &&
       (url.pathname.startsWith("/media/products/catalogue/optimized/") ||
-       url.pathname === "/icons/logo-display-v1.webp")) {
+       /^\/icons\/logo-display-v[12]\.webp$/.test(url.pathname))) {
     event.respondWith((async () => {
       let cache;
       try {
@@ -72,7 +74,13 @@ self.addEventListener("fetch", event => {
     event.request.mode === "navigate" ||
     /\.(?:html|js|css)$/.test(url.pathname) ||
     url.pathname === "/sw.js" ||
-    url.pathname.startsWith("/api/")
+    url.pathname.startsWith("/api/") ||
+    url.pathname === "/" ||
+    url.pathname === "/index.html" ||
+    url.pathname === "/dashboard.html" ||
+    url.pathname === "/accueil-catalogue-prioritaire.js" ||
+    url.pathname === "/accueil-catalogue-prioritaire.css" ||
+    url.pathname === "/pwa-update.js"
   ) {
     event.respondWith(
       fetch(event.request, { cache: "no-store" })

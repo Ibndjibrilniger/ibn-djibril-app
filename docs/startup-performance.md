@@ -6,21 +6,16 @@ L'accueil utilise le logo officiel inchangé, encodé et réduit pour l'affichag
 mobile. Le fichier original reste conservé. Aucun logo retouché n'est publié
 sans validation du propriétaire.
 
-L'introduction reste visible quatre secondes au minimum, selon la demande
-explicite de présentation de 3 à 5 secondes, en navigateur et en PWA installée.
-Le catalogue charge en parallèle : sa disponibilité est mesurée séparément.
-Si le réseau exige plus de quatre secondes, l'écran attend les vraies cartes,
-avec message de connexion lente et possibilité de réessayer en cas d'échec.
+L'écran se retire quand les cartes du catalogue existent, sans durée minimale.
 Il n'attend ni les photographies de détail ni les polices. Après 3 secondes,
 le message indique un chargement lent ; après 10 secondes sans catalogue, un
 message et un bouton de rechargement remplacent l'attente. La progression est
 indéterminée : aucun pourcentage fictif. Une protection inline fonctionne même
 si le script d'animation est bloqué. JavaScript désactivé ne masque pas la page.
 
-Le mode standalone conserve la même introduction web de quatre secondes,
-même si Android a déjà affiché son écran natif. La réduction des animations
-est respectée, sans supprimer cette durée de présentation. Un navigateur ne
-permet pas de contrôler complètement la durée ou l'apparence de l'écran natif.
+Le mode standalone n'impose pas un second délai après le lancement natif du
+navigateur. La réduction des animations est respectée. Un navigateur ne permet
+pas de contrôler complètement la durée ou l'apparence de son écran natif.
 
 ## Ressources et conservation des données
 
@@ -45,10 +40,6 @@ Ajouter le dérivé correspondant lorsqu'une nouvelle photo locale du catalogue
 est référencée. Les photos originales restent la source de vérité.
 
 ## Mesures comparables
-
-Ces mesures historiques décrivent l'optimisation des ressources avant l'ajout
-de la présentation minimale de quatre secondes. Elles ne représentent pas
-la durée visible de cette nouvelle introduction.
 
 Chromium mobile simulé, viewport 390×844, nouveau contexte sans cache pour
 chaque mesure, même serveur statique de test avant/après, sans compression

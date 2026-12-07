@@ -698,3 +698,269 @@ mtime_ms = 1792491804221
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:7fe1b6fb-e1f3-4a76-9797-77cdf9bee5d0/8d15e5e6-df59-4465-bcee-a09b2aef8bb8/45ff1f1c-2ffd-40a9-9a38-458b54a1119c"
 storage_version_token = "1792491920919450"
 content_type = "image/png"
+
+[[outputs]]
+id = "gGJfTSq8Z1dxVEoY9TapW"
+uri = "file://generated-artifacts/logo-proposal/logo-proposition-2400.png"
+type = "image"
+title = "Logo proposé — 2400 × 2220, à valider"
+description = "Agrandissement de la photographie officielle avec légère accentuation. Aucun texte retapé, aucun remplacement du logo publié. Les limites de netteté de la source restent présentes."
+logical_id = "a40e3457-277b-4d86-85d3-a6f22a16aa6c"
+content_hash = "sha256:c41476d6adb2e7ee3438297fe33cc6ed50fa6342c90eb6f04d23155dd58e6e06"
+size = 3084440
+mtime_ms = 1792539144229
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/a40e3457-277b-4d86-85d3-a6f22a16aa6c/ddfd7c57-4d33-408c-b870-1c740fe84090"
+storage_version_token = "1792539519705341"
+content_type = "image/png"
+
+[[outputs]]
+id = "vMxi3QUyLjk8Yds8IFdlY"
+uri = "file://generated-artifacts/logo-proposal/logo-proposition-app.webp"
+type = "image"
+title = "Logo proposé — version mobile optimisée"
+description = "WebP 768 × 710, environ 72 Ko. Proposition non publiée, soumise à votre validation."
+logical_id = "4b0cd28e-c31e-4400-961d-edeb699ee751"
+content_hash = "sha256:a50893586ad4f8cb922bc9c26fce66eeee75c55b247ccdb8025750864d58e42b"
+size = 72772
+mtime_ms = 1792539144757
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/4b0cd28e-c31e-4400-961d-edeb699ee751/f1f7a8d4-f2e6-4b97-bc88-dcf81e726cc4"
+storage_version_token = "1792539520337606"
+content_type = "image/webp"
+
+[[outputs]]
+id = "o7_1RBh9myu3AJrqlduvk"
+uri = "file://generated-artifacts/sync-verification/rapport-correction-verification.html"
+type = "html"
+title = "Rapport de correction, tests et blocage de publication"
+description = "Rapport autonome : modifications, 32 tests réussis, mesures avant/après, captures locales et vérifications sur le domaine officiel. Le nouveau commit reste non publié à cause de l’authentification GitHub."
+logical_id = "97a12bbb-eb1c-4fc2-8c66-375a369456b7"
+content_hash = "sha256:4e40c1fd3388884414ac85edcb905eef80ac264fac5256f7136009abf495bc65"
+size = 717309
+mtime_ms = 1792540078549
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/97a12bbb-eb1c-4fc2-8c66-375a369456b7/ae510dcd-b660-44a5-9cd2-ac799b994f06"
+storage_version_token = "1792540118423819"
+content_type = "text/html"
+
+[[outputs]]
+id = "Q15RNmAN_C81GCqfyonQR"
+uri = "file://generated-artifacts/sync-verification/finance-contact-android.png"
+type = "image"
+title = "Parcours transfert corrigé — aperçu local"
+description = "Bénin → service financier → WhatsApp ou Appeler. Capture du test Android simulé ; ces nouveaux boutons ne sont pas encore publiés sur Railway."
+logical_id = "6c1f4fdc-b1cc-445e-bd4e-0ce4454a4e5c"
+content_hash = "sha256:1bf62da01fb8555713f0876c16bf07f815e84e000cfed8990726a763430a6dfe"
+size = 105996
+mtime_ms = 1792539593729
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/6c1f4fdc-b1cc-445e-bd4e-0ce4454a4e5c/a1e0b61c-1224-4a2f-b551-a397f0dc25ef"
+storage_version_token = "1792540119004735"
+content_type = "image/png"
+
+[[outputs]]
+id = "qqD35zBCRqUy1KkX6NK2t"
+uri = "file://generated-artifacts/sync-verification/rapport-verification-publication.html"
+type = "html"
+title = "Rapport mis à jour — publication Railway vérifiée"
+description = "Commit 8cc13c5 confirmé sur GitHub et le domaine officiel. 32 tests locaux réussis, parcours public vérifié sur mobile simulé et ordinateur, enregistrement PostgreSQL confirmé. Limites restantes clairement indiquées."
+logical_id = "8e86430e-de9d-4d8d-b5e8-7fc5f5f508b7"
+content_hash = "sha256:c33684fe030a3c2e85961a736232af2974aa48ca501502e000c8ea8957f7a9b6"
+size = 724676
+mtime_ms = 1792540439365
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/8e86430e-de9d-4d8d-b5e8-7fc5f5f508b7/5360d314-df84-4193-af91-4de81a257c04"
+storage_version_token = "1792540513604672"
+content_type = "text/html"
+
+[[outputs]]
+id = "20p4R1pEEjyIBTwkosJdq"
+uri = "file://generated-artifacts/sync-verification/live-published-finance-390.png"
+type = "image"
+title = "Transferts — capture du site publié"
+description = "Capture réelle de ibndjibrilnigertech.com après déploiement : pays, services financiers et boutons WhatsApp/Appeler."
+logical_id = "46374ace-0903-4158-bdd5-ff4e4cf6eae1"
+content_hash = "sha256:89eddd3dc95157462d6373a5f4ea667440fa16b6de9fe417120dd96eda55958d"
+size = 110698
+mtime_ms = 1792540342653
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/46374ace-0903-4158-bdd5-ff4e4cf6eae1/1e7a2d35-5db4-4fd8-af7f-474ccc247400"
+storage_version_token = "1792540514560220"
+content_type = "image/png"
+
+[[outputs]]
+id = "EU3oN0_7p8UITW-A8lqaC"
+uri = "file://generated-artifacts/final-corrections/logo/proposition-vectorielle.svg"
+type = "image"
+title = "Nouveau logo — proposition vectorielle à valider"
+description = "Redessin net et aligné, avec les références comparées à la photographie originale. Non appliqué au site : votre accord reste nécessaire."
+logical_id = "c5bf5152-c3f7-46a0-9370-053f05cd92b1"
+content_hash = "sha256:ca2df2f57af8b33be8511c6380012ce766f216f2ade929761ff8226bde41362d"
+size = 1588
+mtime_ms = 1792541601189
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/c5bf5152-c3f7-46a0-9370-053f05cd92b1/d2a44c0b-afea-4c1b-b866-a25dc22e404a"
+storage_version_token = "1792542423419442"
+content_type = "image/svg+xml"
+
+[[outputs]]
+id = "oWf2cn_EPdAwfgT_aR-H3"
+uri = "file://generated-artifacts/final-corrections/logo/logo-HD-2400.png"
+type = "image"
+title = "À valider ici — nouveau logo proposé, non publié"
+description = "Ouvrez l’image en grand pour contrôler le nom, les couleurs et les références. Répondez dans cette conversation « Je valide ce logo » ou précisez les modifications souhaitées. Le logo actuel reste conservé."
+logical_id = "94d54b61-4ef2-44fb-8dd9-304fdd5072c3"
+content_hash = "sha256:48dff14c09d29d04ce224d5dbbc726a839e0e638795970c4b1a2c3563c0b4921"
+size = 937673
+mtime_ms = 1792541619900
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/94d54b61-4ef2-44fb-8dd9-304fdd5072c3/e18d49df-3e74-42ad-86a3-10fce58116ca"
+storage_version_token = "1792545972572253"
+content_type = "image/png"
+
+[[outputs]]
+id = "cU41KMrN4X5XaBjUzSFUV"
+uri = "file://generated-artifacts/final-corrections/logo/logo-demarrage.webp"
+type = "image"
+title = "Logo proposé — version écran de démarrage"
+description = "WebP 768 × 710, environ 24 Ko. À valider avant toute utilisation."
+logical_id = "2305f4c4-e0f9-44f7-9d1f-28dbf4ccbd2b"
+content_hash = "sha256:8b98cc87d5abc04e318846446c1a3ad41e27f636dab5e9688a8fd8d94196bd74"
+size = 23992
+mtime_ms = 1792541620520
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/2305f4c4-e0f9-44f7-9d1f-28dbf4ccbd2b/0a447cd4-2c63-4a76-913e-4d0162f9f4b4"
+storage_version_token = "1792542424634078"
+content_type = "image/webp"
+
+[[outputs]]
+id = "_xkVLmReWZ944M1QO8pgy"
+uri = "file://generated-artifacts/final-corrections/logo/logo-application-512.png"
+type = "image"
+title = "Logo proposé — version application 512 × 512"
+description = "Version carrée avec composition et références conservées. Non publiée."
+logical_id = "a80cf9db-0584-49d1-a40e-03ebd6c8c61a"
+content_hash = "sha256:36701c59159026611c7b0804c74f2614dbc786a994cd61fac46d526964b3e618"
+size = 116168
+mtime_ms = 1792541621088
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/a80cf9db-0584-49d1-a40e-03ebd6c8c61a/88b7e423-34ba-49d7-abe1-e632476da0b6"
+storage_version_token = "1792542425320725"
+content_type = "image/png"
+
+[[outputs]]
+id = "LN7bFWDXW5xjcXnEfOmbI"
+uri = "file://generated-artifacts/final-corrections/rapport-mission-avant-publication.html"
+type = "html"
+title = "Rapport des corrections — validation locale et points bloqués"
+description = "Sessions PostgreSQL, sécurité des cookies, Retour Android, démarrage immédiat, mesures avant/après et résultats des tests. Publication du nouveau commit et Admin privé de production encore à vérifier."
+logical_id = "0037bc8f-f474-49d4-bb82-1af88643fb8f"
+content_hash = "sha256:b27592df9ae2e8b41aa15ef6ffcd3dc81f4ac18a621545c4851a34c294dfc3a3"
+size = 392493
+mtime_ms = 1792542979540
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/0037bc8f-f474-49d4-bb82-1af88643fb8f/0d67cf95-ba93-4731-9930-086002807533"
+storage_version_token = "1792543032299191"
+content_type = "text/html"
+
+[[outputs]]
+id = "lV4ufjNcIP5UkgDlnCkds"
+uri = "file://generated-artifacts/final-corrections/demarrage-chrome-android.gif"
+type = "image"
+title = "Animation de démarrage — capture réelle du navigateur de test"
+description = "Photo officielle visible dès le chargement et animation capturée en environnement Android simulé, réseau ralenti. Ce n’est pas une capture d’un téléphone physique ; aucun délai artificiel dans l’application."
+logical_id = "4841a42f-9189-4bb4-bc63-d666ec9c9cea"
+content_hash = "sha256:ec9d6960ec559b546c323fc96f8eae6287921f2c351aa9f02db9a0b0194c67f9"
+size = 262954
+mtime_ms = 1792542680716
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/4841a42f-9189-4bb4-bc63-d666ec9c9cea/334ecfeb-f475-496d-98e3-5908dac19c99"
+storage_version_token = "1792543032920871"
+content_type = "image/gif"
+
+[[outputs]]
+id = "ETE7nUUy7qGu3f90g4Ygo"
+uri = "file://generated-artifacts/final-corrections/rapport-publication-et-blocage-admin.html"
+type = "html"
+title = "Rapport actualisé — version publiée, accès Admin à rétablir"
+description = "Commit 9e20fdf confirmé sur GitHub, Railway et le domaine officiel. Parcours public et enregistrement PostgreSQL vérifiés ; connexion Admin refusée HTTP 401, contrôles privés non déclarés terminés."
+logical_id = "65e69d21-6ab1-4d86-93fb-eac6d7104a06"
+content_hash = "sha256:a7e4803819e06473a065c7980362af0758c769674f5bfd5b685ca3d67f25bf4c"
+size = 535680
+mtime_ms = 1792543507037
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/65e69d21-6ab1-4d86-93fb-eac6d7104a06/d9c6d701-76ca-4e78-872e-608437785284"
+storage_version_token = "1792543540064777"
+content_type = "text/html"
+
+[[outputs]]
+id = "HQS--54is5yq_TFgwvdyl"
+uri = "file://generated-artifacts/mobile-startup-validation/rapport-demarrage-mobile.html"
+type = "html"
+title = "Rapport — démarrage mobile, installation et mesures"
+description = "Commit 4b0be7d, 36 tests de la suite et 2 contrôles ciblés réussis, mesures avant/après et captures. Limites physiques, publication à vérifier et logo non approuvé clairement distingués."
+logical_id = "baa49762-c12c-4e8d-8071-0af7aa67c773"
+content_hash = "sha256:124e5c705c83c08eb4454be78f9ddf3ceeb31f8126aad7bb53bb13f430cea811"
+size = 583494
+mtime_ms = 1792546406852
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/baa49762-c12c-4e8d-8071-0af7aa67c773/4a53c9ed-765c-41e8-86e0-e6240980b7f6"
+storage_version_token = "1792546445193393"
+content_type = "text/html"
+
+[[outputs]]
+id = "NNZXMH2P7rpYOjIZHMgTH"
+uri = "file://generated-artifacts/mobile-startup-validation/demarrage-chrome-android.gif"
+type = "image"
+title = "Démarrage animé — capture du navigateur mobile de test"
+description = "Images réellement capturées avec réseau ralenti. Le catalogue est montré dès qu’il est prêt, sans attente imposée. Photo officielle conservée ; nouveau dessin non appliqué."
+logical_id = "40cd970b-e33a-458b-bad1-1e5353a0290c"
+content_hash = "sha256:095b4432274943f959247ea99643541ad96b75dbf68c6781825961700d2ac97b"
+size = 262794
+mtime_ms = 1792546146040
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/40cd970b-e33a-458b-bad1-1e5353a0290c/a1ee36cb-406c-468f-9601-2c45d184e47b"
+storage_version_token = "1792546445769942"
+content_type = "image/gif"
+
+[[outputs]]
+id = "fVjfyQNMLBPPaY7Q8i7oe"
+uri = "file://generated-artifacts/affiche-vendredi/affiche-joumoua-verticale-1080x1920.png"
+type = "image"
+title = "Affiche du vendredi — verticale 1080 × 1920"
+description = "Joumou’a Moubarak pour statut WhatsApp et format mobile. Aperçu à valider avant toute publication."
+logical_id = "f124659e-faaa-486f-8249-4c6933ade7c6"
+content_hash = "sha256:c2881651db68da47601ae63ae5ba5f4839272d69ecd01a89a9a30df2a19d2b9f"
+size = 724111
+mtime_ms = 1792739560716
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/f124659e-faaa-486f-8249-4c6933ade7c6/3084efa1-f381-401e-a64d-40f79d474071"
+storage_version_token = "1792739587304915"
+content_type = "image/png"
+
+[[outputs]]
+id = "X_eQyrYfn1ka5biLgAJCT"
+uri = "file://generated-artifacts/affiche-vendredi/affiche-joumoua-carree-1080x1080.png"
+type = "image"
+title = "Affiche du vendredi — carrée 1080 × 1080"
+description = "Format carré pour Facebook et Instagram. Aperçu à valider avant toute publication."
+logical_id = "6cd616a1-4aac-41a6-b1a1-659dd0eeea7a"
+content_hash = "sha256:090a7e3687793d09b186a571a94cebc33e8c22d4d21d28aa37f663e91a38459b"
+size = 361206
+mtime_ms = 1792739561708
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/6cd616a1-4aac-41a6-b1a1-659dd0eeea7a/099d5b67-da93-4ef9-8e6b-a12fa6387225"
+storage_version_token = "1792739587903063"
+content_type = "image/png"
+
+[[outputs]]
+id = "ETEf6fxIcHQ4YJt0HDNcs"
+uri = "file://generated-artifacts/affiche-vendredi/affiche-joumoua-verticale-equipements-1080x1920.png"
+type = "image"
+title = "Joumou’a Moubarak — verticale avec appareils"
+description = "1080 × 1920 — Starlink Mini, Starlink Standard X et MikroTik hAP ax³. Aperçu à valider, non publié."
+logical_id = "c20adc90-573f-4f0d-b5af-ad4c8d927479"
+content_hash = "sha256:c136978b8267e2c5c6baa94f2246dc7319eb8ac2e7ac3a18e4e64602d3d70e7d"
+size = 736312
+mtime_ms = 1792741424535
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/c20adc90-573f-4f0d-b5af-ad4c8d927479/6db7adfb-c6ba-4d2e-9567-1c4e54198afa"
+storage_version_token = "1792741469702595"
+content_type = "image/png"
+
+[[outputs]]
+id = "lepQXbqY4ZE_75Aj7fvry"
+uri = "file://generated-artifacts/affiche-vendredi/affiche-joumoua-carree-equipements-1080x1080.png"
+type = "image"
+title = "Joumou’a Moubarak — carrée avec appareils"
+description = "1080 × 1080 — Starlink Mini, Starlink Standard X et MikroTik hAP ax³. Aperçu à valider, non publié."
+logical_id = "1ef2bb51-11b3-4cbf-95b4-f922eb64e2a4"
+content_hash = "sha256:08b3a8305e7879863d47e1298a57f48d68c3ac313be38b65d28dd41980e45f53"
+size = 365806
+mtime_ms = 1792741425519
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:00eef941-51cd-4dd5-9afb-d722cc81afab/1ef2bb51-11b3-4cbf-95b4-f922eb64e2a4/34ad72e6-0257-4be0-81ef-b853665e4c16"
+storage_version_token = "1792741470294730"
+content_type = "image/png"

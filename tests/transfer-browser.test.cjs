@@ -121,7 +121,7 @@ test('homepage and dashboard use identical finance UI on desktop and mobile', { 
           }
           assert.deepEqual(await page.locator('#ibn-finance-services strong').allTextContents()
             .then(names => names.map(name => name.trim())), Array.from(data.services, service => service[0]));
-          const links = await page.locator('#ibn-finance-services a').evaluateAll(elements => elements.map(a => ({
+          const links = await page.locator('#ibn-finance-services .ibn-finance-service-card').evaluateAll(elements => elements.map(a => ({
             href: a.href, target: a.target, rel: a.rel
           })));
           assert.deepEqual(links.map(link => link.href), Array.from(data.services, service => service[1]));
@@ -129,6 +129,8 @@ test('homepage and dashboard use identical finance UI on desktop and mobile', { 
             assert.equal(link.target, '_blank');
             assert.equal(link.rel, 'noopener noreferrer');
           }
+          assert.equal(await page.locator('[data-finance-contact="whatsapp"]').count(), data.services.length);
+          assert.equal(await page.locator('[data-finance-contact="phone"]').count(), data.services.length);
         }
         assert.doesNotMatch(await page.locator('#ibn-transfer-sheet-overlay').textContent(), /al[\s-]*izza/i);
         const bounds = await page.locator('.ibn-transfer-sheet').boundingBox();
@@ -210,6 +212,80 @@ test('clicking a card or its action opens one correct new tab; missing logos hav
   });
 });
 
+test('country and service selection leads to contextual WhatsApp and telephone contacts on Android', { timeout: 45000 }, async () => {
+  await fixture(async ({ browser, base }) => {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+      userAgent: 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
+      serviceWorkers: 'block'
+    });
+    // Verify navigation without sending a real WhatsApp message or transaction.
+    await context.route('https://wa.me/**', route =>
+      route.fulfill({ contentType: 'text/html', body: '<p>Contact navigation test only</p>' }));
+    try {
+      const page = await context.newPage();
+      await page.goto(base, { waitUntil: 'networkidle' });
+      await page.locator('#ibn-transfer-catalogue-card').click();
+      await page.locator('[data-country="Benin"]').click();
+      const service = page.locator('.ibn-finance-service-item').first();
+      assert.equal((await service.locator('strong').textContent()).trim(), 'MTN MoMo');
+      assert.match(await page.locator('#ibn-transfer-sheet-overlay').textContent(), /aucune transaction financière/);
+      const opened = context.waitForEvent('page');
+      await service.locator('[data-finance-contact="whatsapp"]').click();
+      const popup = await opened;
+      await popup.waitForLoadState();
+      const destination = new URL(popup.url());
+      assert.equal(destination.hostname, 'wa.me');
+      assert.equal(destination.pathname, '/22796784870');
+      assert.match(destination.searchParams.get('text'), /MTN MoMo/);
+      assert.match(destination.searchParams.get('text'), /Benin/);
+      assert.equal(await popup.evaluate(() => window.opener === null), true);
+      await popup.close();
+      const call = service.locator('[data-finance-contact="phone"]');
+      assert.equal(await call.getAttribute('href'), 'tel:+22791445187');
+      // Exercise the button without placing a telephone call.
+      await call.evaluate(link => link.addEventListener('click', event => {
+        event.preventDefault();
+        link.dataset.testActivated = 'true';
+      }, { once: true }));
+      await call.click();
+      assert.equal(await call.getAttribute('data-test-activated'), 'true');
+      if (captureDir) {
+        fs.mkdirSync(captureDir, { recursive: true });
+        await page.screenshot({ path: path.join(captureDir, 'finance-contact-android.png') });
+      }
+    } finally {
+      await context.close();
+    }
+  });
+});
+
+test('Android Back closes transfers without leaving the catalogue and Forward restores the sheet', { timeout: 45000 }, async () => {
+  await fixture(async ({ browser, base }) => {
+    const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    try {
+      const page=await context.newPage();
+      await page.goto(base,{waitUntil:'networkidle'});
+      await page.locator('#ibn-transfer-catalogue-card').click();
+      await page.locator('[data-country="Benin"]').click();
+      assert.equal(new URL(page.url()).hash,'#transferts');
+      await page.goBack();
+      await page.waitForFunction(()=>!document.querySelector('#ibn-transfer-sheet-overlay')?.classList.contains('is-open'));
+      assert.equal(new URL(page.url()).pathname,'/');
+      assert.equal(new URL(page.url()).hash,'');
+      await page.goForward();
+      await page.waitForFunction(()=>document.querySelector('#ibn-transfer-sheet-overlay')?.classList.contains('is-open'));
+      await page.locator('.ibn-transfer-sheet-close').click();
+      await page.waitForFunction(()=>location.hash==='');
+      await page.locator('#ibn-transfer-catalogue-card').click();
+      await assertSheet(page);
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(()=>location.hash==='');
+      assert.equal(await page.locator('#ibn-transfer-sheet-overlay.is-open').count(),0);
+    } finally {await context.close();}
+  });
+});
+
 test('installed PWA upgrades an old worker, clears stale transfer files, and reloads', { timeout: 60000 }, async () => {
   await fixture(async ({ browser, base, useOldWorker }) => {
     useOldWorker(true);
@@ -235,8 +311,17 @@ test('installed PWA upgrades an old worker, clears stale transfer files, and rel
       const script = document.querySelector('script[src*="accueil-catalogue-prioritaire.js"]').src;
       return (await fetch(script)).text();
     }), /legacyTransferLoaded/);
-    useOldWorker(false);
+    // Finish the app's first-install update job before changing the fixture
+    // response. Browsers may coalesce concurrent update() calls into that job.
     await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+    useOldWorker(false);
+    // Cache deletion precedes clients.claim(): wait for the actual replacement
+    // navigation, not just disappearing caches and DOM from the previous page.
+    const reloaded = page.waitForEvent('framenavigated', {
+      predicate: frame => frame === page.mainFrame(), timeout: 20000
+    });
+    await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+    await reloaded;
     await page.waitForFunction(async () => {
       const keys = await caches.keys();
       return !keys.includes('ibn-djibril-legacy-test') &&

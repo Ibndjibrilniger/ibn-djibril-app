@@ -69,14 +69,49 @@ from approval of any improved logo.
 approval. A lightweight display encoding of the unchanged official image is not
 a new identity; do not describe raster enlargement as recovered vector detail.
 
-The branded mobile introduction must remain visibly presented for 3–5 seconds,
-including in the installed web application, rather than disappearing as soon
-as the catalogue is available.
+Logo approval takes place explicitly in the conversation, not in Railway or
+GitHub. Present the proposed image clearly and distinguish it from the current
+photograph; presenting a download card alone does not establish approval.
 
-**Why:** The user repeated this requirement after an immediately dismissed
-loading screen was incorrectly treated as satisfying the requested introduction.
+**Why:** The user asked where they were expected to validate the proposed logo.
 
-**How to apply:** Separate background catalogue performance from introduction
-duration. Respect reduced motion without silently removing the requested
-presentation time. Explain that Android's native launch screen is controlled
-by the operating system, independently of the web application's introduction.
+**How to apply:** Keep the proposal out of the published app until the owner
+explicitly approves it or requests revisions in chat.
+
+Wi-Fi Business is manual commercial management, not live network monitoring.
+Do not claim that a zone or MikroTik is connected without a real verified
+integration. LINK ZONE TARA 1.5's initial 30% is a demonstration, not a real
+sales result. Do not invent ticket prices or commercial objectives.
+
+**Why:** The user explicitly required honest initial data and separated this
+dashboard from a future MikroTik connection.
+
+**How to apply:** Keep declared commercial status distinct from technical
+availability, label demonstrations explicitly, and exclude demonstrations from
+real performance summaries and sales rankings. Use owner-supplied prices and
+objectives when they become available.
+
+In Wi-Fi Business, the owner's “montant global” means actual receipts from all
+zones combined, not expenses or ticket prices.
+
+**Why:** The owner explicitly chose “Recettes de toutes les zones” when asked
+what their historical global amounts represent.
+
+**How to apply:** Preserve that meaning in future reports/imports. Keep global
+declarations separate from detailed ticket-sale totals, since both may describe
+the same receipts. Do not invent a daily/per-zone breakdown or prorate a monthly
+amount to satisfy a narrower date filter without actual supporting data.
+
+All Wi-Fi Zone administration must stay inside the private Admin account,
+not on the public catalogue card or its commercial details.
+
+**Why:** The owner explicitly corrected the public access button: “Toutes les
+choses qui concernent l'admin doivent être en privé” and wants to see management
+after accessing their Admin account.
+
+**How to apply:** Keep the general floating “Gestion” button on the public
+homepage, leading to the existing Admin login. The owner explicitly clarified
+that only the Wi-Fi-specific management button should be removed, not this
+general entry point. Keep the Wi-Fi Zones receipts shortcut inside authenticated
+Admin only. Do not expose receipts, rename stored zones or claim automatic
+MikroTik integration.

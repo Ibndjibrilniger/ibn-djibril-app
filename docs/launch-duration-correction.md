@@ -1,5 +1,9 @@
 # Correction de la durée de présentation
 
+> Document historique : la demande ultérieure de démarrage immédiat a remplacé
+> la présentation minimale. Le comportement actuel est décrit dans
+> `mobile-startup-validation.md`. Aucun délai artificiel n'est conservé.
+
 ## Cause vérifiée
 
 La correction précédente rendait la barre animée visible, mais retirait

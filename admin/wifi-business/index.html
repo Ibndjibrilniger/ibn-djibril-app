@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#008751">
+  <title>Wi-Fi Business — Administration privée</title>
+  <link rel="stylesheet" href="/admin/wifi-business/wifi-business.css">
+  <script src="/admin/wifi-business/wifi-business-history.js" defer></script>
+  <script src="/admin/wifi-business/wifi-business.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">ID</span>
+        <div><h1>Wi-Fi Business</h1><p>Ibn_Djibril Niger Tech · Administration privée</p></div>
+      </div>
+      <div class="top-actions">
+        <button class="top-link" id="open-global-reports" type="button">Déclarations globales</button>
+        <button class="top-link" id="open-plan-prices" type="button">Tarifs des tickets</button>
+        <a class="top-link" href="/admin">← Administration</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème">Thème sombre</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Console commerciale · Niger</p>
+        <h2 id="page-title">Pilotez vos ventes Wi-Fi.</h2>
+        <p class="intro-copy">Un suivi clair par zone, période et offre. Chaque vente saisie est enregistrée comme une opération réelle ; toute correction reste visible dans l’historique.</p>
+      </div>
+      <aside class="intro-note">Les statuts indiquent uniquement votre déclaration commerciale. Aucun état de connexion réseau ou MikroTik n’est mesuré.</aside>
+    </section>
+
+    <section class="panel filters" aria-labelledby="period-title">
+      <div class="section-head"><h3 id="period-title">Période d’analyse</h3><button class="btn btn-secondary" id="refresh-all" type="button">Actualiser</button></div>
+      <div class="filter-row" role="group" aria-label="Choisir la période">
+        <button class="period-btn" data-range="today" aria-pressed="false" type="button">Aujourd’hui</button>
+        <button class="period-btn" data-range="7d" aria-pressed="false" type="button">7 jours</button>
+        <button class="period-btn" data-range="30d" aria-pressed="true" type="button">30 jours</button>
+        <button class="period-btn" data-range="month" aria-pressed="false" type="button">Mois / année</button>
+        <button class="period-btn" data-range="previous-month" aria-pressed="false" type="button">Mois précédent</button>
+        <button class="period-btn" data-range="custom" aria-pressed="false" type="button">Personnalisée</button>
+        <div class="date-range" id="date-range" hidden>
+          <div class="field"><label for="filter-from">Du</label><input id="filter-from" type="date"></div>
+          <div class="field"><label for="filter-to">Au</label><input id="filter-to" type="date"></div>
+        </div>
+      </div>
+      <p class="filter-status" id="period-status" role="status">Chargement des chiffres enregistrés…</p>
+    </section>
+
+    <section class="summary-grid" aria-label="Indicateurs commerciaux">
+      <article class="metric"><span class="metric-label">Ventes détaillées · période</span><strong class="metric-value" id="metric-revenue">—</strong><span class="metric-detail" id="metric-period">En attente des données</span></article>
+      <article class="metric"><span class="metric-label">Tickets vendus · période</span><strong class="metric-value" id="metric-tickets">—</strong><span class="metric-detail" id="metric-zones">— zones déclarées</span></article>
+      <article class="metric"><span class="metric-label">Recette du jour</span><strong class="metric-value" id="metric-today">—</strong><span class="metric-detail">Ventes réelles enregistrées</span></article>
+      <article class="metric" title="Recettes des zones avec objectif, divisées par leurs objectifs. Les démonstrations sont exclues."><span class="metric-label">Performance globale</span><strong class="metric-value" id="metric-performance">—</strong><span class="metric-detail" id="metric-watch">— zones à surveiller</span></article>
+      <article class="metric"><span class="metric-label">Recettes globales déclarées</span><strong class="metric-value" id="metric-global-revenue">—</strong><span class="metric-detail" id="metric-global-coverage">Couverture non chargée</span></article>
+    </section>
+
+    <section class="main-grid" aria-label="Analyse des ventes">
+      <article class="panel chart-panel">
+        <div class="section-head"><div><h3 class="panel-title" id="detailed-revenue-heading">Ventes détaillées · recettes par jour</h3><p class="panel-subtitle">Valeurs issues des ventes détaillées enregistrées ; les déclarations globales ont leur propre graphique, sans double comptage.</p></div><span class="source-pill">FCFA</span></div>
+        <div class="chart-wrap" id="sales-chart" aria-live="polite"><div class="chart-empty">Chargement des ventes…</div></div>
+      </article>
+      <article class="panel rank-panel">
+        <div class="section-head"><div><h3 class="panel-title">Zones · recettes</h3><p class="panel-subtitle">Classement calculé à partir des ventes réelles uniquement.</p></div></div>
+        <ol class="ranking" id="zone-ranking"></ol>
+        <div class="state" id="ranking-state"><p>Chargement du classement…</p></div>
+      </article>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Sections Wi-Fi Business">
+      <button class="tab" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview" type="button">Vue d’ensemble</button>
+      <button class="tab" id="tab-zones" role="tab" aria-selected="false" aria-controls="panel-zones" type="button">Zones</button>
+      <button class="tab" id="tab-sales" role="tab" aria-selected="false" aria-controls="panel-sales" type="button">Ventes</button>
+      <button class="tab" id="tab-reports" role="tab" aria-selected="false" aria-controls="panel-reports" type="button">Déclarations globales</button>
+      <button class="tab" id="tab-plans" role="tab" aria-selected="false" aria-controls="panel-plans" type="button">Offres &amp; prix</button>
+      <button class="tab" id="tab-audit" role="tab" aria-selected="false" aria-controls="panel-audit" type="button">Journal des actions</button>
+    </nav>
+
+    <section class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <article class="panel chart-panel">
+        <div class="section-head"><div><h3 class="panel-title">Comparaison des recettes</h3><p class="panel-subtitle" id="comparison-period-label">Période sélectionnée et période précédente comparable.</p></div></div>
+        <div id="comparison-chart" class="chart-wrap"><div class="chart-empty">Chargement des comparaisons…</div></div>
+        <div class="chart-legend" aria-label="Légende du graphique">
+          <span><i class="legend-current" aria-hidden="true"></i>Période sélectionnée</span>
+          <span><i class="legend-previous" aria-hidden="true"></i>Période précédente comparable</span>
+        </div>
+        <p class="footer-note" id="best-zone-note"></p>
+      </article>
+      <p class="footer-note">Les pourcentages de performance sont calculés uniquement lorsqu’un objectif est défini. Une démonstration manuelle éventuelle est signalée distinctement et n’entre pas dans les classements de ventes.</p>
+    </section>
+
+    <section class="tab-panel" id="panel-zones" role="tabpanel" aria-labelledby="tab-zones" hidden>
+      <div class="toolbar">
+        <div class="toolbar-left"><h3>Zones commerciales</h3><input class="search" id="zone-search" type="search" placeholder="Rechercher une zone…" aria-label="Rechercher une zone"></div>
+        <div class="toolbar-actions"><button class="btn btn-secondary" id="print-zones" type="button">Imprimer</button><button class="btn btn-primary" id="add-zone" type="button">Ajouter une zone</button></div>
+      </div>
+      <div class="notice">« Actif », « Inactif » et « À confirmer » sont des déclarations de l’Administrateur. Ils ne reflètent pas la disponibilité technique ou la connexion au réseau.</div>
+      <div id="zones-state" class="state"><div class="skeleton" style="width:78%"></div><div class="skeleton" style="width:58%"></div><p>Chargement des zones…</p></div>
+      <div class="table-wrap" id="zones-wrap" hidden>
+        <table><thead><tr><th scope="col">Zone</th><th scope="col">État déclaré</th><th scope="col">Recettes · période</th><th scope="col">Tickets</th><th scope="col">Tendance</th><th scope="col">Performance</th><th scope="col">Dernière vente</th><th scope="col">Actions</th></tr></thead><tbody id="zones-body"></tbody></table>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-sales" role="tabpanel" aria-labelledby="tab-sales" hidden>
+      <div class="toolbar">
+        <div class="toolbar-left"><h3>Registre des ventes</h3><span id="sales-total" class="cell-sub">Chargement…</span></div>
+        <div class="toolbar-actions"><a class="btn btn-secondary" id="export-csv" href="/api/admin/wifi-business/export.csv">Exporter CSV</a><button class="btn btn-secondary" id="print-sales" type="button">Imprimer</button><button class="btn btn-primary" id="add-sale" type="button">Saisir une vente</button></div>
+      </div>
+      <p class="panel-subtitle">Les corrections sont ajoutées à l’historique avec leur motif ; aucune vente antérieure n’est supprimée.</p>
+      <p class="panel-subtitle">L’export CSV retient uniquement les ventes effectives après correction, pour éviter tout double comptage.</p>
+      <div id="sales-state" class="state"><div class="skeleton" style="width:76%"></div><div class="skeleton" style="width:61%"></div><p>Chargement des ventes…</p></div>
+      <div class="table-wrap" id="sales-wrap" hidden>
+        <table><thead><tr><th scope="col">Date · Niger</th><th scope="col">Zone</th><th scope="col">Offre</th><th scope="col">Montant</th><th scope="col">Tickets</th><th scope="col">Historique</th><th scope="col">Action</th></tr></thead><tbody id="sales-body"></tbody></table>
+      </div>
+      <div class="pagination" id="sales-pagination" hidden><span id="sales-page-label"></span><div class="pagination-actions"><button class="btn btn-secondary" id="sales-prev" type="button">Précédent</button><button class="btn btn-secondary" id="sales-next" type="button">Suivant</button></div></div>
+    </section>
+
+    <section class="tab-panel" id="panel-reports" role="tabpanel" aria-labelledby="tab-reports" hidden>
+      <div class="reports-intro">
+        <div>
+          <p class="eyebrow">Déclarations · toutes zones</p>
+          <h3>Recettes globales déclarées</h3>
+          <p class="panel-subtitle">Ces déclarations couvrent toutes les zones. Elles sont distinctes des ventes détaillées de tickets et ne doivent jamais être additionnées à celles-ci.</p>
+        </div>
+        <a class="btn btn-secondary" id="reports-export" href="/api/admin/wifi-business/reports/export.csv">Exporter toutes les déclarations en CSV</a>
+      </div>
+
+      <div class="panel reports-calendar">
+        <div class="section-head"><div><h4>Choisir une période</h4><p class="panel-subtitle">Sélectionnez un mois ou une année complète, puis appliquez votre choix.</p></div></div>
+        <div class="reports-calendar-controls">
+          <div class="field"><label for="reports-year">Année</label><select id="reports-year"></select></div>
+          <div class="field"><label for="reports-month">Mois</label><select id="reports-month"></select></div>
+          <div class="reports-calendar-actions">
+            <button class="btn btn-primary" id="reports-apply-month" type="button">Appliquer le mois</button>
+            <button class="btn btn-secondary" id="reports-apply-year" type="button">Appliquer l’année complète</button>
+          </div>
+        </div>
+        <p class="reports-range-preview" id="reports-range-preview" aria-live="polite"></p>
+      </div>
+
+      <div class="summary-grid reports-summary" aria-label="Synthèse des déclarations globales">
+        <article class="metric"><span class="metric-label">Total inclus · toutes zones</span><strong class="metric-value" id="reports-total">—</strong><span class="metric-detail">Déclarations actives entièrement dans la période</span></article>
+        <article class="metric"><span class="metric-label">Jours couverts</span><strong class="metric-value" id="reports-coverage">—</strong><span class="metric-detail" id="reports-selected-days">sur — jours sélectionnés</span></article>
+        <article class="metric"><span class="metric-label">Moyenne par jour couvert</span><strong class="metric-value" id="reports-average">—</strong><span class="metric-detail">Jours sans déclaration exclus de la moyenne</span></article>
+        <article class="metric"><span class="metric-label">Déclarations partielles</span><strong class="metric-value" id="reports-partial-count">—</strong><span class="metric-detail">Exclues du total, sans prorata</span></article>
+      </div>
+
+      <p class="notice reports-warning">Les périodes qui ne sont pas entièrement comprises dans la sélection apparaissent comme partielles et sont exclues du total. Choisissez la période complète d’une déclaration pour l’inclure ; aucun montant n’est réparti ni proratisé. Les annulations restent visibles pour audit et leur montant est exclu.</p>
+      <p class="form-message reports-feedback" id="reports-feedback" role="status" aria-live="polite"></p>
+      <div class="reports-receipt" id="reports-receipt" role="status" aria-live="polite" hidden></div>
+
+      <div class="panel reports-chart-panel">
+        <div class="section-head"><div><h4>Montants par période déclarée</h4><p class="panel-subtitle">Une barre par déclaration incluse sur la page affichée ; aucune répartition journalière n’est estimée.</p></div><span class="source-pill">FCFA</span></div>
+        <p class="reports-chart-cap" id="reports-chart-cap"></p>
+        <div class="chart-wrap reports-chart-wrap" id="reports-chart" aria-live="polite"><div class="chart-empty">Chargez une période pour afficher les déclarations enregistrées.</div></div>
+        <div class="table-wrap reports-chart-table-wrap" id="reports-chart-table-wrap" hidden>
+          <table class="reports-chart-table"><caption class="sr-only">Valeurs exactes par période déclarée, correspondant au graphique</caption><thead><tr><th scope="col">Période déclarée</th><th scope="col">Montant inclus</th></tr></thead><tbody id="reports-chart-table-body"></tbody></table>
+        </div>
+      </div>
+
+      <div class="toolbar reports-list-toolbar">
+        <p class="panel-subtitle">Vous pouvez recopier ici les recettes réellement encaissées de vos rapports MikroTik Ticket. Aucune connexion automatique au routeur n’est nécessaire ; les montants globaux concernent toutes vos zones réunies.</p>
+        <div class="toolbar-left"><h4>Registre des déclarations</h4><span id="reports-total-count" class="cell-sub">Chargement…</span></div>
+        <button class="btn btn-primary" id="reports-add-button" type="button">Ajouter une déclaration</button>
+      </div>
+      <div class="panel reports-form-panel" id="reports-form-panel" hidden>
+        <div class="section-head"><div><h4>Nouvelle déclaration globale</h4><p class="panel-subtitle">Indiquez la période réellement couverte et la source de la déclaration.</p></div></div>
+        <form id="reports-create-form">
+          <div class="form-grid">
+            <div class="field"><label for="reports-form-from">Du</label><input id="reports-form-from" name="from" type="date" min="1999-01-01" required></div>
+            <div class="field"><label for="reports-form-to">Au</label><input id="reports-form-to" name="to" type="date" min="1999-01-01" required></div>
+            <div class="field"><label for="reports-form-amount">Montant déclaré · FCFA</label><input id="reports-form-amount" name="amountFcfa" type="number" min="0" max="1000000000" step="1" inputmode="numeric" required></div>
+            <div class="field reports-form-source"><label for="reports-form-note">Source / note (5 à 500 caractères)</label><textarea id="reports-form-note" name="note" minlength="5" maxlength="500" required></textarea></div>
+          </div>
+          <p class="reports-form-hint">Une déclaration active ne peut pas chevaucher une autre déclaration active. Une période déjà déclarée sera refusée par le service.</p>
+          <div class="form-actions"><button class="btn btn-secondary" id="reports-cancel-create" type="button">Fermer</button><button class="btn btn-primary" id="reports-submit" type="submit">Enregistrer la déclaration</button></div>
+        </form>
+      </div>
+      <div class="panel reports-form-panel reports-void-panel" id="reports-void-panel" hidden>
+        <div class="section-head"><div><h4>Annuler une déclaration</h4><p class="panel-subtitle" id="reports-void-description"></p></div></div>
+        <form id="reports-void-form">
+          <div class="field"><label for="reports-void-reason">Motif d’annulation (5 à 500 caractères)</label><textarea id="reports-void-reason" name="reason" minlength="5" maxlength="500" required></textarea></div>
+          <div class="form-actions"><button class="btn btn-secondary" id="reports-cancel-void" type="button">Fermer</button><button class="btn btn-danger" id="reports-void-submit" type="submit">Confirmer l’annulation</button></div>
+        </form>
+      </div>
+      <div id="reports-state" class="state"><p>Chargement des déclarations…</p></div>
+      <div class="table-wrap reports-list-wrap" id="reports-list-wrap" hidden>
+        <table><thead><tr><th scope="col">Période déclarée</th><th scope="col">Montant global</th><th scope="col">Source / note</th><th scope="col">Statut dans la sélection</th><th scope="col">Créée le</th><th scope="col">Action</th></tr></thead><tbody id="reports-body"></tbody></table>
+      </div>
+      <div class="pagination" id="reports-pagination" hidden><span id="reports-page-label"></span><div class="pagination-actions"><button class="btn btn-secondary" id="reports-prev" type="button">Précédent</button><button class="btn btn-secondary" id="reports-next" type="button">Suivant</button></div></div>
+    </section>
+
+    <section class="tab-panel" id="panel-plans" role="tabpanel" aria-labelledby="tab-plans" hidden>
+      <div class="toolbar"><div class="toolbar-left"><h3>Offres et tarifs</h3></div><button class="btn btn-secondary" id="reload-plans" type="button">Actualiser les offres</button></div>
+      <p class="panel-subtitle">Un prix non configuré reste « Non défini ». Modifier un tarif ne réécrit pas les ventes déjà enregistrées.</p>
+      <p class="notice">Saisissez vos anciens tarifs de référence avec « Modifier le prix ». Leur enregistrement est confirmé ici et daté dans l’Historique. Un tarif seul ne crée aucune recette : les graphiques et le rapport du mois précédent utilisent uniquement les ventes encaissées enregistrées à leur date.</p>
+      <p id="plans-feedback" class="form-message success" role="status" aria-live="polite"></p>
+      <button class="btn btn-secondary" id="open-plan-audit" type="button">Voir le journal des modifications du jour</button>
+      <div id="plans-state" class="state"><p>Chargement des offres…</p></div>
+      <div class="plans-grid" id="plans-grid" hidden></div>
+    </section>
+
+    <section class="tab-panel" id="panel-audit" role="tabpanel" aria-labelledby="tab-audit" hidden>
+      <div class="toolbar"><div class="toolbar-left"><h3>Journal des actions</h3><span id="audit-total" class="cell-sub">Chargement…</span></div><button class="btn btn-secondary" id="reload-audit" type="button">Actualiser</button></div>
+      <div class="notice">Historique d’audit conservé par le service. Les actions et corrections n’effacent pas les événements passés.</div>
+      <div id="audit-state" class="state"><p>Chargement du journal…</p></div>
+      <div id="audit-list" hidden></div>
+      <div class="pagination" id="audit-pagination" hidden><span id="audit-page-label"></span><div class="pagination-actions"><button class="btn btn-secondary" id="audit-prev" type="button">Précédent</button><button class="btn btn-secondary" id="audit-next" type="button">Suivant</button></div></div>
+    </section>
+    <p class="footer-note">Heures présentées en heure du Niger (Africa/Niamey, UTC+1). Les zones et montants affichés proviennent exclusivement des réponses de l’API privée.</p>
+  </main>
+
+  <dialog id="work-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><div><h2 id="dialog-title">Action</h2><p id="dialog-description"></p></div><button class="dialog-close" id="dialog-close" type="button" aria-label="Fermer">×</button></div>
+    <div class="dialog-body" id="dialog-content"></div>
+  </dialog>
+</body>
+</html>
