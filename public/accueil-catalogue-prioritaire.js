@@ -316,6 +316,9 @@
 
   overlay.classList.add("is-open");
   document.body.classList.add("ibn-no-scroll");
+  const transferContent = $(".ibn-transfer-sheet-content", overlay);
+  if (transferContent) transferContent.scrollTop = 0;
+  if (window.IbnTransferTariffs) window.IbnTransferTariffs.onOpen(overlay);
   $(".ibn-transfer-sheet-close", overlay).focus();
 }
 window.openTransferSheet = openTransferSheet;

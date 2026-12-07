@@ -1,0 +1,43 @@
+/* Public tariff panel: compact, high-contrast and useful on small Android screens. */
+.ibn-tariffs{
+  --tt-ink:#163a2d;--tt-green:#087747;--tt-orange:#e77d25;--tt-blue:#174f91;
+  --tt-yellow:#f4c542;--tt-paper:#fffefa;--tt-line:#dce7df;--tt-muted:#5c7065;
+  margin:0 0 20px;padding:16px;border:1px solid #cadfd0;border-radius:18px;
+  color:var(--tt-ink);background:linear-gradient(145deg,#fffefa 15%,#f3f8f3 100%);
+  box-shadow:0 8px 24px rgba(16,68,42,.08);animation:tt-enter .22s ease-out both
+}
+.ibn-tariffs *{box-sizing:border-box}
+.ibn-tariffs-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ibn-tariffs-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.ibn-tariffs-brand img{width:44px;height:44px;flex:none;object-fit:contain;border-radius:12px;background:#fff;padding:3px}
+.ibn-tariffs-kicker{color:var(--tt-green);font-size:10px;font-weight:900;letter-spacing:.11em}
+.ibn-tariffs h3{margin:2px 0 0;font-size:20px;line-height:1.12;letter-spacing:-.03em}
+.ibn-tariffs-refresh{min-height:42px;padding:8px 11px;border:1px solid #bdd3c4;border-radius:11px;background:#fff;color:var(--tt-green);font-size:13px;font-weight:850;cursor:pointer}
+.ibn-tariffs-refresh:disabled{opacity:.6}
+.ibn-tariffs-status{margin:12px 0;padding:9px 11px;border-radius:10px;background:#eaf3ec;color:#295c41;font-size:12px;line-height:1.4}
+.ibn-tariffs-status.is-stale{background:#fff1dc;color:#75440d}
+.ibn-tariffs-status.is-error{background:#fae9e5;color:#8b2f20}
+.ibn-tariff-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.ibn-tariff-card{padding:12px;border:1px solid var(--tt-line);border-radius:14px;background:var(--tt-paper)}
+.ibn-tariff-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ibn-tariff-card h4{margin:0;font-size:16px;line-height:1.25}
+.ibn-tariff-currency{padding:4px 7px;border-radius:7px;background:#edf3fa;color:var(--tt-blue);font-size:10px;font-weight:900;white-space:nowrap}
+.ibn-tariff-terms{margin:7px 0;color:var(--tt-muted);font-size:12px;line-height:1.45;white-space:pre-line}
+.ibn-tariff-rate{margin:8px 0 0;padding:9px;border-left:3px solid var(--tt-yellow);border-radius:0 8px 8px 0;background:#fff8df;font-size:12px;line-height:1.45}
+.ibn-tariff-rate strong{color:#624b06}
+.ibn-tariff-meta{margin-top:7px;color:#78877d;font-size:10px;line-height:1.4}
+.ibn-tariff-quote{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ibn-tariff-quote label{display:block;color:#51665a;font-size:11px;font-weight:800}
+.ibn-tariff-quote select,.ibn-tariff-quote input{width:100%;min-height:42px;margin-top:4px;padding:8px;border:1px solid #cfdbd2;border-radius:9px;background:#fff;color:var(--tt-ink);font-size:14px}
+.ibn-tariff-quote input{grid-column:1/-1}
+.ibn-tariff-result{grid-column:1/-1;min-height:38px;padding:9px;border-radius:9px;background:#edf5ef;color:#214f36;font-size:12px;line-height:1.45}
+.ibn-tariff-result.is-pending{color:#69766e}
+.ibn-tariff-result.is-error{background:#fae9e5;color:#8b2f20}
+.ibn-tariff-empty{padding:14px;border:1px dashed #c7d6cb;border-radius:12px;color:var(--tt-muted);font-size:13px;line-height:1.5}
+.ibn-tariff-skeleton{height:196px;border:1px solid var(--tt-line);border-radius:14px;background:linear-gradient(100deg,#eef3ee,#f7faf6,#eef3ee);animation:tt-skeleton 1.2s ease-in-out infinite alternate}
+.ibn-tariffs-note{margin:12px 1px 0;color:#65776b;font-size:11px;line-height:1.45}
+@keyframes tt-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tt-skeleton{to{opacity:.55}}
+@media(min-width:650px){.ibn-tariff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ibn-tariffs{padding:18px}}
+@media(max-width:360px){.ibn-tariff-quote{grid-template-columns:1fr}.ibn-tariff-quote input{grid-column:auto}.ibn-tariff-result{grid-column:auto}.ibn-tariffs-head{align-items:center}.ibn-tariffs-refresh{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.ibn-tariffs{animation:none}}

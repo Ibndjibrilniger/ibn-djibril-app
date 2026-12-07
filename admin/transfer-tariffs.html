@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#087747">
+  <title>Tarifs de transfert — Ibn Djibril Niger Tech</title>
+  <link rel="stylesheet" href="/admin/transfer-tariffs.css">
+  <script src="/transfer-tariff-rules.js"></script>
+  <script src="/admin/transfer-poster.js" defer></script>
+  <script src="/admin/transfer-tariffs.js" defer></script>
+</head>
+<body>
+  <nav class="tt-nav"><a href="/admin/dashboard">Administration</a><a href="/" target="_blank" rel="noopener">Voir le site public</a></nav>
+  <header class="tt-header"><div><p class="tt-eyebrow">ESPACE ADMINISTRATEUR</p><h1>Tarifs de transfert</h1><p>Préparez les frais, publiez uniquement les tarifs validés.</p></div><img src="/icons/logo.png" alt="Logo officiel Ibn Djibril Niger Tech"></header>
+  <main class="tt-main">
+    <div id="tt-alert" class="tt-alert" role="status" aria-live="polite" hidden></div>
+    <section class="tt-toolbar">
+      <div><strong>Catalogue tarifaire</strong><p id="tt-load-state">Chargement des services et de l’historique…</p></div>
+      <div class="tt-toolbar-actions"><button type="button" id="tt-reload" class="tt-button tt-button-light">Recharger</button><button type="button" id="tt-new" class="tt-button">Ajouter un service</button></div>
+    </section>
+    <section id="tt-service-list" class="tt-service-list" aria-live="polite"></section>
+    <section class="tt-panel" id="tt-editor" hidden>
+      <div class="tt-section-head"><div><p class="tt-eyebrow">ÉDITION DU BROUILLON</p><h2 id="tt-editor-title">Nouveau service</h2></div><button type="button" id="tt-close-editor" class="tt-icon-button" aria-label="Fermer le formulaire">Fermer</button></div>
+      <form id="tt-form">
+        <input id="tt-id" type="hidden">
+        <div class="tt-fields">
+          <label>Nom du service<input id="f-name" required maxlength="100"></label>
+          <label>Identifiant (création)<input id="f-id" maxlength="80" placeholder="Ex. service-mobile"></label>
+          <label>Type de tarif<select id="f-kind"><option value="tiered">Par tranches</option><option value="fixed">Frais fixes</option><option value="variable">Variable / à confirmer</option></select></label>
+          <label>Devise source<select id="f-currency"><option>FCFA</option><option>USDT</option><option>NGN</option></select></label>
+          <label>Taux manuel (FCFA pour 1 unité)<input id="f-exchange" type="number" min="0" step="0.000001" placeholder="Vide = à confirmer"></label>
+          <label>Commission (%)<input id="f-rate" type="number" min="0" max="100" step="0.01" placeholder="Vide = à confirmer"></label>
+          <label>Commission fixe (FCFA)<input id="f-fixed" type="number" min="0" step="1" placeholder="Vide = aucune"></label>
+          <label>Frais de dépôt (FCFA)<input id="f-deposit" type="number" min="0" step="1" placeholder="Vide = à confirmer"></label>
+          <label>Frais de retrait (FCFA)<input id="f-withdrawal" type="number" min="0" step="1" placeholder="Vide = à confirmer"></label>
+          <label>Limite dépôt (FCFA)<input id="f-deposit-limit" type="number" min="1" step="1" placeholder="Aucune limite publiée"></label>
+          <label>Limite retrait (FCFA)<input id="f-withdrawal-limit" type="number" min="1" step="1" placeholder="Aucune limite publiée"></label>
+          <label class="tt-field-wide">Date d’entrée en vigueur<input id="f-effective" type="datetime-local"><small>Fuseau horaire de cet appareil : <span id="tt-timezone"></span>. La valeur est enregistrée avec son décalage local.</small></label>
+          <label class="tt-field-wide">Conditions et précisions<textarea id="f-conditions" maxlength="1500" rows="3"></textarea></label>
+        </div>
+        <div class="tt-check"><input id="f-enabled" type="checkbox" checked><label for="f-enabled">Service activé dans ce brouillon</label></div>
+        <section id="tt-tier-section" class="tt-tier-section"><div class="tt-section-head"><div><h3>Tranches continues</h3><p>Les bornes se suivent sans trou ni chevauchement.</p></div><button id="tt-add-tier" type="button" class="tt-button tt-button-light">Ajouter une tranche</button></div><div id="tt-tiers"></div></section>
+        <div id="tt-validation" class="tt-validation" aria-live="polite"></div>
+        <div class="tt-action-row"><button type="submit" id="tt-save" class="tt-button">Enregistrer le brouillon</button><button type="button" id="tt-publish" class="tt-button tt-button-orange">Publier</button><button type="button" id="tt-unpublish" class="tt-button tt-button-light">Dépublier</button><button type="button" id="tt-disable" class="tt-button tt-button-danger">Désactiver</button></div>
+      </form>
+    </section>
+    <section class="tt-panel tt-poster-panel">
+      <div class="tt-section-head"><div><p class="tt-eyebrow">SUPPORT DE COMMUNICATION</p><h2>Affiche des tarifs publiés</h2><p>La génération relit les tarifs publics en direct. Les brouillons ne sont jamais inclus.</p></div><button type="button" id="tt-generate-poster" class="tt-button">Générer l’affiche PNG</button></div>
+      <div id="tt-poster-message" class="tt-poster-message" role="status" aria-live="polite"></div>
+      <div id="tt-poster-output" class="tt-poster-output"></div>
+    </section>
+    <section class="tt-panel">
+      <div class="tt-section-head"><div><p class="tt-eyebrow">JOURNAL</p><h2>Historique des modifications</h2></div></div>
+      <div id="tt-history" class="tt-history"></div>
+    </section>
+  </main>
+</body>
+</html>

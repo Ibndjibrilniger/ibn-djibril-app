@@ -219,6 +219,7 @@ app.post('/admin/login', async (req, res) => {
       }
 
       req.session.isAdmin = true;
+      req.session.adminActor = configuredUser;
 
       req.session.save(err => {
         if (err) {
@@ -578,6 +579,7 @@ app.get('/prix-produits.js',async(req,res)=>{
   catch (_) {res.status(503).send("console.error('Synchronisation des prix indisponible.');");}
 });
 const activities = require('./activities-routes')(app,requireAdmin,pool);
+const transferTariffs = require('./transfer-tariff-routes')(app,requireAdmin,pool);
 app.get('/favicon.ico',(req,res)=>res.redirect('/icons/icon-192.png'));
 
 app.get('/api/app-version', (req, res) => {
@@ -614,6 +616,7 @@ async function start() {
   if (process.env.DATABASE_URL) {
     await initDb();
     await activities.start();
+    await transferTariffs.start();
   }
   return app.listen(PORT, HOST, () => {
   console.log('');
@@ -628,4 +631,4 @@ if (require.main === module) start().catch(()=>{
   process.exitCode=1;
   pool.end();
 });
-module.exports = {app,start,activities};
+module.exports = {app,start,activities,transferTariffs};
