@@ -18,6 +18,11 @@ module.exports=function registerTariffs(app,requireAdmin,pool){
   const run=fn=>async(req,res)=>{
     res.set('Cache-Control','no-store, private');
     try{
+      // The database-free preview must never open an implicit PG* connection.
+      // Integration fixtures explicitly initialize this module in their
+      // rollback-only schema, just as production startup does.
+      if(!initialization&&!process.env.DATABASE_URL)
+        return res.status(503).json({ok:false,error:'Tarifs indisponibles : PostgreSQL non configuré dans cet aperçu.'});
       await start();await fn(req,res);
     }catch(e){
       const known=e.status||(/tranche|montant|pourcentage|tarif|service|révision|opération|date|devise|taux|commission|frais|limite|activation|conditions/i.test(e.message)&&!e.code);
@@ -53,10 +58,21 @@ module.exports=function registerTariffs(app,requireAdmin,pool){
   }));
   app.get('/api/admin/transfer-tariffs',requireAdmin,run(async(req,res)=>{
     req.session.tariffCsrf ||= crypto.randomBytes(24).toString('hex');
-    const history=await pool.query(`SELECT id,service_id,action,actor,snapshot,occurred_at FROM transfer_tariff_history ORDER BY occurred_at DESC,id DESC LIMIT 100`);
+    const history=await pool.query(`SELECT id,service_id,action,actor,snapshot,occurred_at FROM transfer_tariff_history ORDER BY id DESC LIMIT 100`);
     res.json({ok:true,services:await store.adminList(pool),history:history.rows,company,csrfToken:req.session.tariffCsrf});
   }));
+  app.get('/api/admin/transfer-tariffs/history',requireAdmin,run(async(req,res)=>{
+    const before=req.query.before;
+    if(before!==undefined&&!/^[1-9]\d{0,17}$/.test(String(before)))
+      return res.status(400).json({ok:false,error:'Curseur d’historique invalide.'});
+    const result=await pool.query(`SELECT id,service_id,action,actor,snapshot,occurred_at
+      FROM transfer_tariff_history WHERE ($1::bigint IS NULL OR id<$1::bigint)
+      ORDER BY id DESC LIMIT 100`,[before||null]);
+    res.json({ok:true,history:result.rows});
+  }));
   app.post('/api/admin/transfer-tariffs/:id/:action',requireAdmin,protect,run(async(req,res)=>{
+    if(!['save','publish','unpublish','disable'].includes(req.params.action))
+      return res.status(400).json({ok:false,error:'Action invalide.'});
     await store.mutate(pool,req.params.id,req.params.action,req.body,req.session.adminActor||'Administrateur autorisé');
     res.json({ok:true});
   }));

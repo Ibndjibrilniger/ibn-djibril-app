@@ -8,6 +8,7 @@ async function publicFixture(run) {
   const app = express();
   app.get('/api/app-version', (_req, res) => res.json({ version: 'commerce-test' }));
   app.get('/api/prices', (_req, res) => res.json({ ok: true, prices: require('../../data/prices.json') }));
+  app.get('/api/transfer-tariffs',(_req,res)=>res.json({ok:true,services:[],company:{},fetchedAt:new Date().toISOString(),updatedAt:null}));
   app.post('/api/activities', (_req, res) => res.sendStatus(204));
   app.use(express.static(path.join(__dirname, '../../public'), { etag: false, maxAge: 0 }));
   const server = app.listen(0, '127.0.0.1');

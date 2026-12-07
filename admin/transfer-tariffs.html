@@ -11,7 +11,7 @@
   <script src="/admin/transfer-tariffs.js" defer></script>
 </head>
 <body>
-  <nav class="tt-nav"><a href="/admin/dashboard">Administration</a><a href="/" target="_blank" rel="noopener">Voir le site public</a></nav>
+  <nav class="tt-nav"><a href="/admin">Administration</a><a href="/" target="_blank" rel="noopener">Voir le site public</a></nav>
   <header class="tt-header"><div><p class="tt-eyebrow">ESPACE ADMINISTRATEUR</p><h1>Tarifs de transfert</h1><p>Préparez les frais, publiez uniquement les tarifs validés.</p></div><img src="/icons/logo.png" alt="Logo officiel Ibn Djibril Niger Tech"></header>
   <main class="tt-main">
     <div id="tt-alert" class="tt-alert" role="status" aria-live="polite" hidden></div>
@@ -46,13 +46,14 @@
       </form>
     </section>
     <section class="tt-panel tt-poster-panel">
-      <div class="tt-section-head"><div><p class="tt-eyebrow">SUPPORT DE COMMUNICATION</p><h2>Affiche des tarifs publiés</h2><p>La génération relit les tarifs publics en direct. Les brouillons ne sont jamais inclus.</p></div><button type="button" id="tt-generate-poster" class="tt-button">Générer l’affiche PNG</button></div>
+      <div class="tt-section-head"><div><p class="tt-eyebrow">SUPPORT DE COMMUNICATION</p><h2>Affiche des tarifs publiés</h2><p>La génération relit les tarifs publics en direct. Les brouillons ne sont jamais inclus.</p></div><button type="button" id="tt-generate-poster" class="tt-button">GÉNÉRER L’AFFICHE DES TARIFS</button></div>
       <div id="tt-poster-message" class="tt-poster-message" role="status" aria-live="polite"></div>
       <div id="tt-poster-output" class="tt-poster-output"></div>
     </section>
     <section class="tt-panel">
       <div class="tt-section-head"><div><p class="tt-eyebrow">JOURNAL</p><h2>Historique des modifications</h2></div></div>
       <div id="tt-history" class="tt-history"></div>
+      <button id="tt-history-more" type="button" class="tt-button tt-button-light" hidden>Voir les modifications précédentes</button>
     </section>
   </main>
 </body>

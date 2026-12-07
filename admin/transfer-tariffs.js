@@ -43,7 +43,18 @@
     const root=$("#tt-history");
     if(!state.history.length){root.innerHTML='<p class="tt-service-detail">Aucune entrée d’historique disponible.</p>';return}
     root.innerHTML=state.history.map(item=>`<article class="tt-history-item"><strong>${escape(item.action)} · ${escape(item.service_id||"service")}</strong><small>${escape(item.actor||"Administrateur")} · ${escape(localDate(item.occurred_at))}</small>${item.snapshot?`<details><summary>Voir le détail enregistré</summary><pre>${escape(JSON.stringify(item.snapshot,null,2))}</pre></details>`:""}</article>`).join("");
+    $("#tt-history-more").hidden=state.history.length%100!==0;
   }
+  $("#tt-history-more").addEventListener("click",async()=>{
+    const button=$("#tt-history-more");button.disabled=true;
+    try{
+      const before=state.history.at(-1)?.id;
+      const data=await request("/api/admin/transfer-tariffs/history?before="+encodeURIComponent(before));
+      state.history.push(...data.history);renderHistory();
+      if(data.history.length<100)button.hidden=true;
+    }catch(error){say(error.message,"error")}
+    finally{button.disabled=false}
+  });
   function inputVal(id,value){$(id).value=value===null||value===undefined?"":String(value)}
   function openEditor(id=null){
     const entry=id?state.services.find(x=>x.id===id):null;

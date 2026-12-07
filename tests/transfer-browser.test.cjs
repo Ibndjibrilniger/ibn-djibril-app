@@ -26,6 +26,13 @@ async function fixture(run) {
       res.end(JSON.stringify({ version: 'transfer-browser-fixture' }));
       return;
     }
+    if (url.pathname === '/api/transfer-tariffs') {
+      // This static fixture exercises legacy links/layout. The tariff lifecycle
+      // and quotes use real PostgreSQL in transfer-tariffs*.test.cjs.
+      res.setHeader('Content-Type','application/json');
+      res.end(JSON.stringify({ok:true,services:[],company:{},fetchedAt:new Date().toISOString(),updatedAt:null}));
+      return;
+    }
     if (url.pathname === '/sw.js' && oldWorker) {
       res.setHeader('Content-Type', 'application/javascript');
       res.end(`

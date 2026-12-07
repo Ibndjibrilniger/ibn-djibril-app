@@ -20,6 +20,8 @@
 .ibn-tariff-grid{display:grid;grid-template-columns:1fr;gap:10px}
 .ibn-tariff-card{padding:12px;border:1px solid var(--tt-line);border-radius:14px;background:var(--tt-paper)}
 .ibn-tariff-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ibn-tariff-card-top h4{flex:1}
+.ibn-tariff-service-logo{width:36px;height:36px;object-fit:contain;border-radius:7px;flex:none}
 .ibn-tariff-card h4{margin:0;font-size:16px;line-height:1.25}
 .ibn-tariff-currency{padding:4px 7px;border-radius:7px;background:#edf3fa;color:var(--tt-blue);font-size:10px;font-weight:900;white-space:nowrap}
 .ibn-tariff-terms{margin:7px 0;color:var(--tt-muted);font-size:12px;line-height:1.45;white-space:pre-line}

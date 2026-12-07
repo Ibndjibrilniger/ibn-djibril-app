@@ -53,6 +53,11 @@ test('PostgreSQL tariff lifecycle, persistence, audit, CSRF, scheduled publicati
       let state=await admin();
       const pub=async()=>{const r=await fetch(app.base+'/api/transfer-tariffs');assert.equal(r.status,200);return r.json()};
       const initial=await pub();
+      assert.equal((await fetch(app.base+'/api/admin/transfer-tariffs/history')).status,401);
+      const historyPage=await fetch(app.base+'/api/admin/transfer-tariffs/history',{headers:{cookie}});
+      assert.equal(historyPage.status,200);
+      assert.ok((await historyPage.json()).history.length>0);
+      assert.equal((await fetch(app.base+'/api/admin/transfer-tariffs/history?before=invalid',{headers:{cookie}})).status,400);
       assert.equal(initial.services.find(s=>s.id==='wave').withdrawalFee,0);
       assert.equal(JSON.stringify(initial).includes('csrfToken'),false);
       assert.equal(JSON.stringify(initial).includes('actor'),false);

@@ -33,6 +33,7 @@ async function fixture({port=0}={}) {
     await runtime.adminSessionStore?.ready();
     await activities.start();
     await wifiBusiness.start();
+    await runtime.transferTariffs.start();
     server=runtime.app.listen(port,'0.0.0.0');
     await new Promise(resolve=>server.once('listening',resolve));
     const base='http://127.0.0.1:'+server.address().port;
